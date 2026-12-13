@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from wot.outbreaks import build_outbreaks, canonical_state, disease_class
+from wot.outbreaks import build_outbreaks, canonical_state, disease_class, prefix_mismatch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,6 +22,9 @@ def main():
     dr.to_csv(ROOT / "data" / "disease_review.csv", index=False)
     o = build_outbreaks(e, dict(zip(sc.prefix, sc.canon)))
     o.to_csv(ROOT / "outputs" / "outbreaks_tablefields.csv", index=False)
+    pm = prefix_mismatch(o, dict(zip(sc.prefix, sc.canon)))
+    pm.to_csv(ROOT / "outputs" / "state_prefix_mismatch.csv", index=False)
+    print("State column differs from prefix State:", len(pm), "waterborne:", int((pm.disease_class == "waterborne").sum()))
     print(pd.crosstab(o.id_year, o.disease_class, margins=True).to_string())
     print("state from prefix:", int((o.state_source == "prefix").sum()), "multi-district:", int(o.multi_district.sum()))
 

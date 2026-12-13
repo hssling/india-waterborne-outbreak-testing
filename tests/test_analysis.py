@@ -28,7 +28,7 @@ def test_gee_recovers_year_effect():
     rng = np.random.default_rng(1)
     n = 4000
     df = pd.DataFrame({"state": rng.choice(list("ABCDEFGHIJ"), n), "id_year": rng.choice([2022, 2023, 2024, 2025], n),
-                       "disease_group": rng.choice(["add", "hepatitis", "other_wb"], n),
+                       "disease_group": rng.choice(["diarrhoeal", "hepatitis", "typhoid"], n),
                        "cases": rng.integers(5, 200, n), "deaths": rng.integers(0, 2, n)})
     u = dict(zip("ABCDEFGHIJ", rng.normal(0, 0.5, 10)))
     lp = -1 + 1.0 * (df.id_year - 2022) + df.state.map(u)
@@ -42,3 +42,17 @@ def test_delay_summary_counts_missing():
     df = pd.DataFrame({"g": ["a"] * 4, "delay_days": [1, 3, None, 5]})
     r = delay_summary(df, ["g"]).iloc[0]
     assert r["median"] == 3 and r["n"] == 3 and r["n_missing"] == 1
+
+
+def test_gee_complete_case_and_reference_group():
+    rng = np.random.default_rng(2)
+    n = 1500
+    df = pd.DataFrame({"state": rng.choice(list("ABCDEFGHIJ"), n), "id_year": rng.choice([2022, 2023, 2024, 2025], n),
+                       "disease_group": rng.choice(["diarrhoeal", "hepatitis", "cholera"], n),
+                       "cases": rng.integers(5, 200, n).astype(float), "deaths": rng.integers(0, 2, n).astype(float),
+                       "water_sampled": rng.choice(["yes", "no_mention"], n)})
+    df.loc[:9, "cases"] = np.nan
+    df.loc[10:14, "deaths"] = np.nan
+    res = gee_sampling(df)
+    assert res.attrs["n_used"] == n - 15 and res.attrs["n_excluded"] == 15
+    assert not any("T.diarrhoeal" in t for t in res.term) and any("T.hepatitis" in t for t in res.term)

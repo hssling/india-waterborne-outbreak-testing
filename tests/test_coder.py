@@ -67,3 +67,43 @@ def test_combine_keeps_yes_and_larger_count():
     c = combine([a, b])
     assert (c["water_sampled"], c["n_water_samples"], c["n_unsatisfactory"], c["water_result"]) == \
         ("yes", 9, 3, "any_unsatisfactory")
+
+
+import pytest
+
+
+@pytest.mark.parametrize("note", [
+    "Water samples have not been sent yet.",
+    "Water samples could not be collected due to rain.",
+    "Water sampling could not be done.",
+    "Water was not tested.",
+])
+def test_negated_sampling_is_stated_not_done(note):
+    assert code_note(note)["water_sampled"] == "stated_not_done"
+
+
+@pytest.mark.parametrize("note", [
+    "3 water samples were found to be free from contamination.",
+    "3 water samples were not contaminated.",
+    "3 water samples tested; no contamination was found.",
+])
+def test_negated_contamination_is_satisfactory(note):
+    assert code_note(note)["water_result"] == "all_satisfactory"
+
+
+def test_x_of_y_samples():
+    r = code_note("Water samples were tested: 2 of 5 samples found unsatisfactory.")
+    assert (r["n_water_samples"], r["n_unsatisfactory"]) == (5, 2)
+
+
+def test_bacteriologically_contaminated_and_residual_chlorine_nil():
+    assert code_note("Water samples sent to DPHL. Result: bacteriologically contaminated.")["water_result"] == \
+        "any_unsatisfactory"
+    assert code_note("2 water samples tested; residual chlorine nil.")["water_result"] != "all_satisfactory"
+
+
+def test_combine_two_yes_rows_and_pending_then_result():
+    a = code_note("3 water samples sent to DPHL, result awaited.")
+    b = code_note("8 water samples sent to DPHL; 2 were non potable.")
+    c = combine([a, b])
+    assert (c["n_water_samples"], c["n_unsatisfactory"], c["water_result"]) == (8, 2, "any_unsatisfactory")

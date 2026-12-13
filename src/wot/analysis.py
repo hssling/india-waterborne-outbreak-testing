@@ -32,19 +32,38 @@ def pool_small_states(df, min_n=10, col="state"):
     return out
 
 
-def gee_sampling(df):
+def gee_sampling(df, ref="diarrhoeal"):
+    """Logistic GEE of water sampling, exchangeable correlation clustered by State (all resolved States are clusters;
+    pooling is for display only). Complete cases on cases and deaths; falls back to an independence working
+    correlation (robust errors) if the exchangeable fit fails, recorded in attrs."""
     import statsmodels.api as sm
     import statsmodels.formula.api as smf
     d = df.copy()
+    d["cases_n"] = pd.to_numeric(d.cases, errors="coerce")
+    d["deaths_n"] = pd.to_numeric(d.deaths, errors="coerce")
+    keep = d.cases_n.notna() & d.deaths_n.notna()
+    n_excl = int((~keep).sum())
+    d = d[keep].copy()
     d["y"] = (d.water_sampled == "yes").astype(int)
-    d["log_cases"] = np.log(pd.to_numeric(d.cases, errors="coerce").fillna(0) + 1)
-    d["any_death"] = (pd.to_numeric(d.deaths, errors="coerce").fillna(0) > 0).astype(int)
+    d["log_cases"] = np.log(d.cases_n + 1)
+    d["any_death"] = (d.deaths_n > 0).astype(int)
     d["id_year"] = d.id_year.astype(int) - 2022
-    m = smf.gee("y ~ C(disease_group) + id_year + log_cases + any_death", groups="state", data=d,
-                family=sm.families.Binomial(), cov_struct=sm.cov_struct.Exchangeable()).fit()
+    f = f"y ~ C(disease_group, Treatment(reference='{ref}')) + id_year + log_cases + any_death"
+    structure = "exchangeable"
+    try:
+        m = smf.gee(f, groups="state", data=d, family=sm.families.Binomial(),
+                    cov_struct=sm.cov_struct.Exchangeable()).fit()
+        if not np.all(np.isfinite(m.params)):
+            raise ValueError("non-finite estimates")
+    except Exception:
+        structure = "independence"
+        m = smf.gee(f, groups="state", data=d, family=sm.families.Binomial(),
+                    cov_struct=sm.cov_struct.Independence()).fit()
     ci = m.conf_int()
-    return pd.DataFrame({"term": m.params.index, "or": np.exp(m.params.values),
-                         "lo": np.exp(ci[0].values), "hi": np.exp(ci[1].values), "p": m.pvalues.values})
+    out = pd.DataFrame({"term": m.params.index, "or": np.exp(m.params.values),
+                        "lo": np.exp(ci[0].values), "hi": np.exp(ci[1].values), "p": m.pvalues.values})
+    out.attrs.update(n_used=len(d), n_excluded=n_excl, structure=structure)
+    return out
 
 
 def delay_summary(df, by):

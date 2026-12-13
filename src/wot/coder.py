@@ -9,15 +9,20 @@ CLIN = re.compile(r"(?:stools?|blood|serum|sera|urine|vomitus)\s*(?:&\s*\w+\s+)?
 ORG = re.compile(r"hepatitis|\bhav\b|\bhev\b|cholera|vibrio|shigell|salmonell|typh|e\.? ?coli|rota|noro|"
                  r"citrobacter|enteropathogen", I)
 FOOD = re.compile(r"food samples?", I)
-WATER_SAMPLE = re.compile(r"water\s*samples?|samples? of (?:drinking )?water|water (?:was|were) (?:tested|collected|sent)"
+WATER_SAMPLE = re.compile(r"water\s*samples?|water sampling|samples? of (?:drinking )?water|water (?:was|were) (?:tested|collected|sent)"
                           r"|" + NUM_RE + r"\s*(?:drinking\s+|tap\s+|well\s+)?water\b(?!\s*-?\s*borne)|\bOT test|\bH2S"
                           r"|wells? for bacteriological|samples? (?:were )?(?:sent|collected) for chemical", I)
 NOT_DONE = re.compile(r"no (?:water |lab |laboratory )?samples? (?:was |were |has been |have been )?(?:collected|taken|sent)"
-                      r"|(?:water |lab |laboratory )?samples? (?:was |were )?not (?:collected|taken|sent)", I)
+                      r"|(?:water |lab |laboratory )?samples? (?:was |were |has |have )?(?:not been|not|could not be|couldn't be|"
+                      r"cannot be) (?:yet )?(?:collected|taken|sent|done|tested)"
+                      r"|water sampling (?:was |could |has )?(?:not|n't)(?: been| be)? ?(?:done|possible|carried)"
+                      r"|water (?:was |were |could )?not (?:be )?(?:tested|sampled)", I)
+NEG_CONTAM = re.compile(r"free (?:from|of) (?:any )?contamination|not (?:been )?(?:found )?(?:to be )?contaminated"
+                        r"|no (?:\w+ )?contamination|absence of", I)
 UNSAT = re.compile(r"unsatisfactory|non[-\s]*por?table|not por?table|unfit|not fit|not suitable|unsuitable|not safe|unsafe"
-                   r"|(?:found|were|was|are)\s+(?:\w+\s+)?contaminated|positive for|presence of|isolated|contamination", I)
+                   r"|(?:found|were|was|are|bacteriologically)\s+(?:\w+\s+)?contaminated|positive for|presence of|isolated|contamination", I)
 SAT = re.compile(r"satisfactory|potable|\bfit\b|safe for|no pathogens?|negative|no growth|no (?:significant )?organism"
-                 r"|showed no|normal|\bnil\b", I)
+                 r"|showed no|normal|(?:coliform|MPN|E\.? ?coli)[^.;]{0,40}\bnil\b", I)
 PENDING = re.compile(r"awaited|await|pending|\bR/A\b|under process|yet to be (?:received|reported)", I)
 TESTWORD = re.compile(r"sample|test|lab|analys|mpn|h2s|potable|\bfit\b|unfit|satisfactory|coliform|e\.? ?coli|"
                       r"klebsiella|consumption|drinking purpose", I)
@@ -150,6 +155,8 @@ def _n_water(ctx):
             vals.append(to_int(m.group(1)))
         for m in re.finditer(r"collected from (" + NUM_RE + r") (?:wells|sources|points)", s, I):
             vals.append(to_int(m.group(1)))
+        for m in re.finditer(NUM_RE + r"\s+(?:out\s+)?of\s+(?:the\s+)?(" + NUM_RE + r")\s+(?:water\s+)?samples", s, I):
+            vals.append(to_int(m.group(1)))
     vals = [v for v in vals if v is not None and 0 < v < 1000]
     return max(vals) if vals else None
 
@@ -178,6 +185,9 @@ def code_note(note: str) -> dict:
         for c in clauses:
             if FOOD.search(c):
                 continue
+            if NEG_CONTAM.search(c):
+                any_sat = True
+                continue
             mu = UNSAT.search(c)
             if mu and TESTWORD.search(" ".join(clauses)):
                 if re.search(r"no |not ", c[:mu.start()][-12:], I) and not re.search(r"not (?:fit|potable|safe|suitable)",
@@ -187,7 +197,10 @@ def code_note(note: str) -> dict:
                 any_unsat = True
                 pre = re.sub(r"\d+\s*(?:ml|%|hours?|days?|years?)", " ", c[:mu.start()], flags=I)
                 nums = [v for v in _nums_before(pre) if v is not None]
-                if nums:
+                xy = re.search(r"(" + NUM_RE + r")\s+(?:out\s+)?of\s+(?:the\s+)?(" + NUM_RE + r")\b[^0-9]*$", pre, I)
+                if xy:
+                    unsat_n = to_int(xy.group(1)) if unsat_n is None else max(unsat_n, to_int(xy.group(1)))
+                elif nums:
                     unsat_n = nums[-1] if unsat_n is None else max(unsat_n, nums[-1])
                 elif n is not None and unsat_n is None and not re.search(r"\bsome\b|few|many|several", c, I):
                     unsat_n = n

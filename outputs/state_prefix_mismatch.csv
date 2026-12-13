@@ -1,0 +1,96 @@
+id,prefix,state,prefix_state,disease_class
+WB/HWR/2022/08/037,WB,Gujarat,West Bengal,other
+WB/HWR/2022/08/038,WB,Kerala,West Bengal,other
+WB/HWR/2022/08/039,WB,Kerala,West Bengal,other
+WB/HWR/2022/08/040,WB,Karnataka,West Bengal,other
+WB/HWR/2022/08/041,WB,Odisha,West Bengal,other
+WB/HWR/2022/08/042,WB,Tamil Nadu,West Bengal,food_poisoning
+KN/CKR/2022/15/134,KN,Jharkhand,Karnataka,other
+KN/CKR/2022/15/136,KN,Odisha,Karnataka,waterborne
+KN/CKR/2022/15/137,KN,Odisha,Karnataka,waterborne
+KN/CKR/2022/15/138,KN,Tamil Nadu,Karnataka,food_poisoning
+KN/CKR/2022/15/139,KN,Tamil Nadu,Karnataka,waterborne
+KN/CKR/2022/15/140,KN,Uttar Pradesh,Karnataka,other
+KN/CKR/2022/15/141,KN,West Bengal,Karnataka,waterborne
+KN/CKR/2022/15/142,KN,West Bengal,Karnataka,food_poisoning
+KN/CKR/2022/15/143,KN,West Bengal,Karnataka,waterborne
+KN/CKR/2022/15/144,KN,Kerala,Karnataka,other
+AP/WSN/2022/19/224,AP,Arunachal Pradesh,Andhra Pradesh,food_poisoning
+CH/MHN/2022/36/712,CH,Chhattisgarh,Chandigarh,waterborne
+AP/LHT/2022/43/841,AP,Arunachal Pradesh,Andhra Pradesh,waterborne
+AP/AJW/2023/11/225,AP,Arunachal Pradesh,Andhra Pradesh,other
+JH/JAT/2023/18/349,JH,Assam,Jharkhand,other
+JH/JAT/2023/18/350,JH,Bihar,Jharkhand,other
+JH/JAT/2023/18/351,JH,Gujarat,Jharkhand,waterborne
+JH/JAT/2023/18/352,JH,Karnataka,Jharkhand,other
+JH/JAT/2023/18/353,JH,Karnataka,Jharkhand,waterborne
+JH/JAT/2023/18/354,JH,Kerala,Jharkhand,waterborne
+JH/JAT/2023/18/355,JH,Kerala,Jharkhand,food_poisoning
+JH/JAT/2023/18/356,JH,Kerala,Jharkhand,food_poisoning
+JH/JAT/2023/18/357,JH,Kerala,Jharkhand,food_poisoning
+JH/JAT/2023/18/358,JH,Kerala,Jharkhand,food_poisoning
+JH/JAT/2023/18/359,JH,Madhya Pradesh,Jharkhand,other
+JH/JAT/2023/18/360,JH,Odisha,Jharkhand,other
+JH/JAT/2023/18/361,JH,Odisha,Jharkhand,food_poisoning
+JH/JAT/2023/18/362,JH,Maharashtra,Jharkhand,food_poisoning
+JH/JAT/2023/18/363,JH,Uttar Pradesh,Jharkhand,other
+JH/JAT/2023/18/364,JH,West Bengal,Jharkhand,food_poisoning
+JH/JAT/2023/18/365,JH,Assam,Jharkhand,other
+JH/JAT/2023/18/366,JH,Assam,Jharkhand,other
+JH/JAT/2023/18/367,JH,Assam,Jharkhand,other
+JH/JAT/2023/18/368,JH,Bihar,Jharkhand,other
+JH/JAT/2023/18/369,JH,Gujarat,Jharkhand,other
+JH/JAT/2023/18/370,JH,Gujarat,Jharkhand,other
+JH/JAT/2023/18/373,JH,Karnataka,Jharkhand,other
+JH/JAT/2023/18/374,JH,Kerala,Jharkhand,other
+JH/JAT/2023/18/375,JH,Kerala,Jharkhand,other
+JH/JAT/2023/18/376,JH,Madhya Pradesh,Jharkhand,food_poisoning
+JH/JAT/2023/18/377,JH,Meghalaya,Jharkhand,other
+AP/LSB/2023/25/541,AP,Arunachal Pradesh,Andhra Pradesh,other
+JH/PAC/2023/31/904,JH,Bihar,Jharkhand,other
+AR/WGO/2023/33/1009,AR,Andhra Pradesh,Arunachal Pradesh,waterborne
+CT/CHD/2023/33/1010,CT,Chandigarh,Chhattisgarh,waterborne
+CH/BLD/2023/34/1024,CH,Chhattisgarh,Chandigarh,waterborne
+CH/RGR/2023/34/1025,CH,Chhattisgarh,Chandigarh,other
+CH/SRR/2023/34/1026,CH,Chhattisgarh,Chandigarh,waterborne
+JH/SHP/2023/34/1027,JH,Jammu and Kashmir,Jharkhand,other
+JH/SNR/2023/34/1028,JH,Jammu and Kashmir,Jharkhand,other
+KL/RNA/2023/49/1744,KL,Karnataka,Kerala,waterborne
+WB/UDU/2024/08/252,WB,Karnataka,West Bengal,other
+TP/AKL/2024/16/692,TP,Maharashtra,Tripura,other
+JK/ESI/2024/22/1061,JK,Jharkhand,Jammu and Kashmir,other
+JK/KOE/2024/22/1062,JK,Jharkhand,Jammu and Kashmir,food_poisoning
+JK/LAT/2024/22/1063,JK,Jharkhand,Jammu and Kashmir,waterborne
+JK/SBG/2024/22/1064,JK,Jharkhand,Jammu and Kashmir,waterborne
+JK/HAZ/2024/23/1122,JK,Jharkhand,Jammu and Kashmir,food_poisoning
+MP/RGD/2024/24/1247,MP,Maharashtra,Madhya Pradesh,other
+AP/PNA/2024/32/1960,AP,Madhya Pradesh,Andhra Pradesh,waterborne
+JK/SIM/2024/39/2383,JK,Jharkhand,Jammu and Kashmir,other
+CT/MHS/2025/01/04,CT,Gujarat,Chhattisgarh,waterborne
+AP/KLM/2025/01/10,AP,Kerala,Andhra Pradesh,other
+KT/CHI/2025/17/719,KT,Kerala,Karnataka,waterborne
+KT/CHI/2025/17/720,KT,Kerala,Karnataka,waterborne
+KT/CHI/2025/17/721,KT,Kerala,Karnataka,other
+KT/CHI/2025/17/722,KT,Kerala,Karnataka,waterborne
+UP/BAS/2025/17/735,UP,Kerala,Uttar Pradesh,food_poisoning
+KL/MAL/2025/17/736,KL,Uttar Pradesh,Kerala,food_poisoning
+GJ/MAH/2025/20/832,GJ,Jammu and Kashmir,Gujarat,waterborne
+JK/SRI/2025/20/834,JK,Jharkhand,Jammu and Kashmir,waterborne
+JH/LAT/2025/20/837,JH,Kerala,Jharkhand,waterborne
+KL/THI/2025/20/849,KL,Madhya Pradesh,Kerala,other
+MP/SHE/2025/20/854,MP,Maharashtra,Madhya Pradesh,other
+MH/SAT/2025/20/856,MH,Meghalaya,Maharashtra,waterborne
+MG/SOU/2025/20/857,MG,Odisha,Meghalaya,food_poisoning
+OR/BAL/2025/20/858,OR,Rajasthan,Odisha,food_poisoning
+RJ/SIR/2025/20/859,RJ,Tamil Nadu,Rajasthan,other
+TN/TUT/2025/20/864,TN,Uttar Pradesh,Tamil Nadu,other
+UP/PIL/2025/20/866,UP,West Bengal,Uttar Pradesh,other
+JK/BOK/2025/21/886,JK,Jharkhand,Jammu and Kashmir,other
+JK/DUM/2025/21/887,JK,Jharkhand,Jammu and Kashmir,other
+JK/KHU/2025/21/888,JK,Jharkhand,Jammu and Kashmir,other
+JK/SIM/2025/21/889,JK,Jharkhand,Jammu and Kashmir,other
+AP/LOH/2025/33/1533,AP,Arunachal Pradesh,Andhra Pradesh,other
+AP/LON/2025/33/1534,AP,Arunachal Pradesh,Andhra Pradesh,other
+AP/PAP/2025/34/1590,AP,Arunachal Pradesh,Andhra Pradesh,other
+AP/WES/2025/46/2044,AP,Arunachal Pradesh,Andhra Pradesh,other
+CH/BIL/2025/49/2196,CH,Chhattisgarh,Chandigarh,other

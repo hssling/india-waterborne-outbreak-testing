@@ -104,3 +104,11 @@ def test_canonical_state_missing_value():
                                       ("Viral Hepatitis B", "other"), ("Scrub Typhus", "other"), ("Fever", "other")])
 def test_edge_names(name, cls):
     assert disease_class(name) == cls
+
+
+def test_prefix_mismatch_lists_disagreeing_states():
+    from wot.outbreaks import prefix_mismatch
+    o = pd.DataFrame({"id": ["WB/HWR/2022/08/037", "GJ/ANA/2022/01/1"], "prefix": ["WB", "GJ"],
+                      "state": ["Gujarat", "Gujarat"], "disease_class": ["waterborne", "waterborne"]})
+    m = prefix_mismatch(o, {"WB": "West Bengal", "GJ": "Gujarat"})
+    assert list(m.id) == ["WB/HWR/2022/08/037"] and m.iloc[0].prefix_state == "West Bengal"

@@ -95,3 +95,11 @@ def disease_group(name: str) -> str:
     if re.search(r"(?i)typhoid|enteric\s*fever", name):
         return "typhoid"
     return "diarrhoeal"
+
+
+def prefix_mismatch(outbreaks, state_codes):
+    """Outbreaks whose resolved State differs from the State most often reported under their ID prefix."""
+    o = outbreaks.copy()
+    o["prefix_state"] = o.prefix.map(state_codes)
+    m = o[o.prefix_state.notna() & (o.prefix_state != o.state)]
+    return m[["id", "prefix", "state", "prefix_state", "disease_class"]].reset_index(drop=True)

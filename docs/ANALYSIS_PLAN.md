@@ -27,17 +27,17 @@ The study measures what the reports record, not what was done in the field. An u
 
 - Unit: one outbreak, identified by its ID (State/District/Year/Week/Serial).
 - Membership: the year inside the ID (ID year) is 2022 to 2025. Appearances of a member ID are collected from all reports of 2022 onwards, 2026 reports included, so a late follow-up is not lost.
-- State: the State column, normalised to the 36 States and Union Territories (alias table and close match at 0.85); the ID prefix is used only when the column cannot be resolved. This replaces the design's "State from the ID prefix" because prefixes are ambiguous (AP, CH, KT).
+- State: the State column, normalised to the 36 States and Union Territories (alias table and close match at 0.85); the ID prefix is used only when the column cannot be resolved. This replaces the design's "State from the ID prefix" because prefixes are ambiguous (AP, CH, KT). In 95 of the 8,111 outbreaks (26 waterborne) the resolved State differs from the State most often reported under the same prefix, mostly ambiguous prefixes and run-on rows (`outputs/state_prefix_mismatch.csv`); they keep the State column, are listed in the supplement, and a sensitivity analysis repeats Q1 by State and the model with them excluded.
 - An ID with several districts counts once, under the first district, with `multi_district` = 1.
 - The combine rule across appearances of one ID: `water_sampled` is `yes` if any appearance says so, otherwise `stated_not_done` if any says so, otherwise `no_mention`; source and action indicators are 1 if any appearance says so; `n_water_samples`, `n_unsatisfactory`, `test_method` and `water_lab_type` come from the appearance with the largest stated `n_water_samples`; `water_result` takes the most informative value across appearances (`any_unsatisfactory`, then `all_satisfactory`, then `pending`, then `no_result_stated`); `clinical_confirmed` takes `positive`, then `tested_negative`, then `pending`, then `not_stated`. Dates, disease of first report and report section come from the first appearance; the disease class uses the latest appearance.
-- Reporting delay is computed only where the first appearance is in the current-week section and both dates parse.
+- Reporting delay is computed only where the first appearance is in the current-week section and both dates parse (the design said "first appearance"; late-section entries have no reporting date). Unparseable dates are left blank and their number is reported.
 
 ## 4. Disease sets
 
 - Waterborne primary set, by reported disease name: acute diarrhoeal disease (all spellings), cholera, hepatitis A, hepatitis E, acute viral hepatitis or jaundice without a stated non-enteric cause, typhoid or enteric fever, shigellosis, dysentery, gastroenteritis, norovirus.
 - A disease name of hepatitis B, C or D alone is `other`, unless hepatitis A or E is also named. Leptospirosis alone is `other`.
 - Comparator: food poisoning (including salmonellosis), shown beside the primary set and never in its denominator.
-- Everything else: `other`, not analysed. Unclear names and the decision for each are listed in `data/disease_review.csv`.
+- Everything else: `other`, not analysed. Every distinct disease name is classed by the written rules of this section (`wot.outbreaks.disease_class`), and each name with its class is listed in `data/disease_review.csv`; no name is classed by hand.
 
 ## 5. Coded fields
 
@@ -57,16 +57,19 @@ From the note, by the rule coder (`src/wot/coder.py`), with fixed vocabularies:
 
 - Development: 250 primary-set entries from 2017-2021 reports with an ID year of 2017-2021, 50 per year, seed 3617, labelled by the designer before any rule was written. Development accuracy (`outputs/dev_accuracy.csv`): `water_sampled` 0.988 (kappa 0.975); every other field 0.94 or above. These figures are optimistic because the rules were tuned on the same notes.
 - Validation: 300 primary-set outbreaks from 2022-2025, equal per ID year, seed 3622, excluding the four feasibility weeks. A fresh language-model reader (sonnet subagent) codes each note from the written definitions without seeing the rule output. Every rule-reader disagreement is adjudicated by the designer reading the note. Headline: rule accuracy and Cohen's kappa against the adjudicated reference, per field and per indicator; raw rule-reader agreement is also reported. The reader also checks the table fields of the 300 entries, to measure parsing errors.
+- Adjudication: for each disagreement the designer sees the note and the two answers labelled A and B in random order, without knowing which came from the rules.
 - The author checks 60 entries drawn at random from the 300 in one batched hold; author-adjudicator differences are reported.
-- Thresholds: accuracy 0.90 and kappa 0.80 per field. A failing field may have its rule corrected once, logged as a deviation, and re-validated on a fresh random sample of 100 (seed 3623) not in the first 300. A field that fails twice is descriptive only: it is reported with its measured error and kept out of models and the abstract. If `water_sampled` fails, the work stops for the author, who decides whether to switch that field to two-pass language-model extraction.
+- Thresholds: accuracy 0.90 and kappa 0.80 per field. Counts (`n_water_samples`, `n_unsatisfactory`) are scored as exact matches (blank equals blank) on accuracy alone. Where the reference has fewer than 5 entries in the minority class of a field or indicator, kappa is not used and accuracy alone decides; this is flagged. The thresholds are quality gates, not hypothesis tests, so no multiplicity adjustment is made. `water_result` is expected to be the weakest field (pre-freeze review on constructed wording such as MPN counts without a verdict); no rule is changed before validation. A failing field may have its rule corrected once, logged as a deviation, and re-validated on a fresh random sample of 100 (seed 3623) not in the first 300. A field that fails twice is descriptive only: it is reported with its measured error and kept out of models and the abstract. If `water_sampled` fails, the work stops for the author, who decides whether to switch that field to two-pass language-model extraction.
 
 ## 7. Analysis
 
 - Proportions with Wilson 95% intervals: Q1 overall, by disease group (diarrhoeal, cholera, hepatitis, typhoid), by ID year, by State; the food poisoning comparator beside it.
-- Q2: share with any unsatisfactory sample among outbreaks with water sampling; pooled share of unsatisfactory samples where both counts are given.
-- Q3 and Q4: distributions; Q4 compared between outbreaks with and without water sampling by chi-squared test.
-- Q5 model: logistic GEE of `water_sampled` = `yes` on disease group, ID year, log(cases + 1) and any death, exchangeable correlation, clustered by State (statsmodels). This replaces the design's State random intercept because lme4 is not installed on the build machine; odds ratios are population-averaged, and the paper says so.
-- Q6: median and interquartile range of reporting delay by ID year, disease group and State; negative and over-365-day delays are listed and excluded.
+- Q2: share with any unsatisfactory sample, with two denominators: outbreaks with a stated result (`any_unsatisfactory` or `all_satisfactory`, the headline) and all outbreaks with water sampling. Pooled share of unsatisfactory samples: total `n_unsatisfactory` over total `n_water_samples` across outbreaks where both counts are given (per sample), with the number of such outbreaks.
+- Q3: shares naming a method and naming a laboratory, denominator all outbreaks with water sampling.
+- Q4: share with `clinical_confirmed` = `positive` among all primary-set outbreaks (`pending`, `tested_negative` and `not_stated` count as not confirmed), compared between outbreaks with and without water sampling by chi-squared test (2 x 2).
+- Q5 bivariate: share with water sampling by disease group, ID year, case band (under 10, 10-49, 50 or more), any death and State (pooled as below), each with a chi-squared test.
+- Q5 model: logistic GEE of `water_sampled` = `yes` on disease group, ID year, log(cases + 1) and any death, exchangeable correlation, clustered by State (statsmodels). This replaces the design's State random intercept because lme4 is not installed on the build machine; odds ratios are population-averaged, and the paper says so. Reference levels: diarrhoeal disease and ID year 2022 (year entered as a linear term). Every resolved State is its own cluster (pooling is for display only). Complete cases on cases and deaths; the number excluded is reported. If the exchangeable fit fails or gives non-finite estimates, the model is refitted with an independence working correlation (robust errors) and this is reported.
+- Q6: median and interquartile range of reporting delay by ID year, disease group and State (States pooled as below); negative and over-365-day delays are listed and excluded.
 - States with fewer than 10 primary-set outbreaks are pooled into one row in State tables and figures. Every State figure shows its number of outbreaks. States are not ranked as good or bad.
 
 ## 8. Outputs
@@ -76,7 +79,7 @@ From the note, by the rule coder (`src/wot/coder.py`), with fixed vocabularies:
 - Table 3: State table (number of outbreaks, share with water sampling, share unsatisfactory; pooled below 10).
 - Fig. 1: share with water sampling by State, dot plot with Wilson intervals and counts.
 - Fig. 2: reporting delay distribution by ID year.
-- Supplementary material: the reader definitions, development and validation accuracy per field, missing weeks, parse audit, de-duplication counts, the reviewed disease-name list, the deviations log.
+- Supplementary material: the State-prefix mismatch list, the reader definitions, development and validation accuracy per field, missing weeks, parse audit, de-duplication counts, the reviewed disease-name list, the deviations log.
 - Code (MIT) and the extracted outbreak table on GitHub and Zenodo; weekly PDFs are cited by URL and hash.
 
 ## What had been seen before registration
