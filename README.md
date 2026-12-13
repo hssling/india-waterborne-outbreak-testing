@@ -2,12 +2,12 @@
 
 Code and derived outputs for a study by Siddalingaiah H S.
 
-**Status:** in preparation. The analysis plan is released here before any outcome is analysed; that
-release carries a Zenodo DOI and serves as the pre-registration. Code and outputs follow in later releases.
+**Status:** v0.1.0, analysis plan frozen (`docs/ANALYSIS_PLAN.md` v1.0) before any 2022-2025 outbreak note is coded.
+This release carries a Zenodo DOI and serves as the pre-registration. Results follow in later releases.
 
 ## Data
 
-NCDC weekly outbreak reports of the Integrated Disease Surveillance Programme (public PDFs; URLs and SHA-256 hashes in data/pdf_manifest.csv; the PDFs themselves are not redistributed here). Unit-level survey files are not redistributed; obtain them from the original provider.
+NCDC weekly outbreak reports of the Integrated Disease Surveillance Programme (public PDFs; URLs and SHA-256 hashes in data/pdf_manifest.csv; the PDFs themselves are not redistributed here).
 Only code and aggregate outputs are kept here.
 
 ## Layout
@@ -18,6 +18,13 @@ Only code and aggregate outputs are kept here.
 | `src/` | Analysis code |
 | `outputs/` | Aggregate results tables (no unit-level data) |
 | `tests/` | Checks of the data build and of the results |
+
+## Build order
+
+`src/01_archive.py` (download and hash the weekly reports), `02_parse.py` (table fields and parse audit),
+`03_outbreaks.py` (2022-2025 outbreak table, table fields only), `04_dev_sample.py` and `04b_dev_labels.py`
+(2017-2021 development sample and labels), `05_dev_accuracy.py` (rule coder accuracy on development notes).
+Run with `PYTHONPATH=src`. Tests: `python -m pytest -q`.
 
 ## Licence
 

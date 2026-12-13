@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, its outputs or its analysis plan, please cite it as below."
 title: "Was the water tested? Water sampling in India's waterborne outbreak investigations, 2022-2025"
 type: software
-version: "0.0.0"
+version: "0.1.0"
 authors:
   - family-names: "Siddalingaiah"
     given-names: "H S"
