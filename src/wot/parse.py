@@ -25,9 +25,11 @@ def parse_date(s):
         return None
     d, mo, y = int(m.group(1)), int(m.group(2)), m.group(3)
     y = int(y) + 2000 if len(y) == 2 else int(y)
-    if not (1 <= mo <= 12 and 1 <= d <= 31):
+    import datetime as _dt
+    try:
+        return _dt.date(y, mo, d).isoformat()
+    except ValueError:
         return None
-    return f"{y:04d}-{mo:02d}-{d:02d}"
 
 
 def _num(s):

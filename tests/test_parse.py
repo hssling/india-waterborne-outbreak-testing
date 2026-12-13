@@ -81,3 +81,8 @@ def test_tall_row_running_past_page_bottom_is_parsed():
     E = by_id(parse_pages(load("2025_w38_tallrow_structure")))
     assert "MH/NAG/2025/38/1771" in E
     assert E["MH/NAG/2025/38/1771"]["district"] == "Nagpur"
+
+
+def test_parse_date_rejects_impossible_calendar_dates():
+    assert parse_date("31-02-23") is None
+    assert parse_date("29-02-24") == "2024-02-29"

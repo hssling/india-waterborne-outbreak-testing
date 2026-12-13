@@ -5713,7 +5713,7 @@ GJ/SBK/2021/22/0204,Gujarat,Sabarkantha,Jaundice,11.0,0.0,2021-05-29,2021-05-31,
 GJ/SRT/2021/22/0205,Gujarat,Surat,Acute Diarrheal Disease,108.0,6.0,2021-05-30,2021-05-31,30-05-21,31-05-21,Under Surveillance,current,0,2021,22,3
 MH/BNR/2021/22/0206,Maharashtra,Bhandara,Acute Diarrhoeal Disease,108.0,0.0,2021-06-03,2021-06-04,03-06-21,04-06-21,Under Surveillance,current,0,2021,22,3
 MH/PNE/2021/22/0207,Maharashtra,Pune,Chikungunya,6.0,0.0,2021-06-01,2021-06-06,01-06-21,06-06-21,Under Surveillance,current,0,2021,22,3
-WB/BWN/2021/22/0208,West Bengal,Purba Bardhaman,Cholera,29.0,0.0,2021-02-31,2021-04-01,31-02-21,01-04-21,Under Control,current,0,2021,22,4
+WB/BWN/2021/22/0208,West Bengal,Purba Bardhaman,Cholera,29.0,0.0,,2021-04-01,31-02-21,01-04-21,Under Control,current,0,2021,22,4
 WB/BRB/2021/22/0209,West Bengal,Birbhum,Acute Diarrheal Disease,51.0,0.0,2021-06-01,2021-06-02,01-06-21,02-06-21,Under Surveillance,current,0,2021,22,4
 KL/ERN/2021/22/0210,Kerala,Ernakulam,Dengue,24.0,1.0,2021-05-05,,05-05-21,,Under Surveillance,late,0,2021,22,4
 KL/MLP/2021/22/0211,Kerala,Malappuram,Dengue,20.0,0.0,2021-05-17,,17-05-21,,Under Surveillance,late,0,2021,22,4
@@ -6182,7 +6182,7 @@ KL/TRC/2021/47/0672,Kerala,Thrissur,Acute Diarrheal Disease,57.0,0.0,2021-11-08,
 TL/NLN/2021/47/0673,Telangana,Nalgonda,Dengue,9.0,0.0,2021-11-15,,15-11-21,,Under Control,late,0,2021,47,6
 UP/JHN/2021/47/0674,Uttar Pradesh,Jhansi,Fever with Rash,10.0,0.0,2021-08-03,,03-08-21,,Under Control,late,0,2021,47,6
 KL/ERN/2021/48/0675,Kerala,Ernakulam,Acute Diarrheal Disease,61.0,0.0,2021-10-29,2021-12-06,29-10-21,06-12-21,Under Surveillance,current,0,2021,48,3
-KL/TRC/2021/48/0676,Kerala,Thrissur,Acute Diarrheal Disease,20.0,0.0,2021-11-26,2021-11-31,26-11-21,31-11-21,Under Surveillance,current,0,2021,48,3
+KL/TRC/2021/48/0676,Kerala,Thrissur,Acute Diarrheal Disease,20.0,0.0,2021-11-26,,26-11-21,31-11-21,Under Surveillance,current,0,2021,48,3
 KL/TRC/2021/48/0677,Kerala,Thrissur,Food Poisoning,138.0,0.0,2021-12-01,2021-12-06,01-12-21,06-12-21,Under Surveillance,current,0,2021,48,3
 MH/KOP/2021/48/0678,Maharashtra,Kolapur,Food Poisoning,5.0,0.0,2021-12-03,2021-12-05,03-12-21,05-12-21,Under Control,current,0,2021,48,4
 MZ/AIZ/2021/48/0679,Mizoram,Aizwal West,Dengue,16.0,0.0,2021-12-02,2021-12-02,02-12-21,02-12-21,Under Surveillance,current,0,2021,48,4
@@ -7349,7 +7349,7 @@ GJ/MHS/2023/05/086,Gujarat,Mahesana,Acute Diarrheal Disease,249.0,0.0,2023-02-02
 HP/KNG/2023/05/087,Himachal Pradesh,Kangra,Acute Diarrheal Disease,112.0,0.0,2023-01-31,2023-01-31,31-01-2023,31-01-2023,Under Control,current,0,2023,5,4
 KL/CNR/2023/05/088,Kerala,Kannur,Food Poisoning,40.0,0.0,2023-01-30,,30-01-23,???,Under Surveillance,current,0,2023,5,4
 KL/KAS/2023/05/089,Kerala,Kasaragod,Suspected Food Poisoning,165.0,0.0,2023-02-01,2023-02-07,01-02-23,07-02-23,Under Surveillance,current,0,2023,5,5
-KL/KAS/2023/05/090,Kerala,Kasaragod,Suspected Food Poisoning,259.0,0.0,2023-02-31,2023-02-01,31-02-23,01-02-23,Under Surveillance,current,0,2023,5,5
+KL/KAS/2023/05/090,Kerala,Kasaragod,Suspected Food Poisoning,259.0,0.0,,2023-02-01,31-02-23,01-02-23,Under Surveillance,current,0,2023,5,5
 KL/KAS/2023/05/091,Kerala,Kasaragod,Suspected Food Poisoning,165.0,0.0,2023-02-01,2023-02-07,01-02-23,07-02-23,Under Surveillance,current,0,2023,5,5
 KL/KAS/2023/05/092,Kerala,Kasaragod,Suspected Food Poisoning,123.0,0.0,2023-02-01,2023-02-07,01-02-23,07-02-23,Under Surveillance,current,0,2023,5,5
 KL/PLK/2023/05/093,Kerala,Palakkad,Influenza H3N2,23.0,0.0,2023-01-26,2023-02-09,26-01-23,09-02-23,Under Surveillance,current,0,2023,5,6
