@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import chi2_contingency
 
-from wot.analysis import POOLED, delay_summary, gee_sampling, wilson
+from wot.analysis import POOLED, delay_summary, gee_sampling, mh_stratified, wilson
 
 ROOT = Path(__file__).resolve().parents[1]
 O = ROOT / "outputs"
@@ -78,6 +78,20 @@ def main():
         q.append(prop(f"ind_{f}_of_all", p[f].sum(), len(p)))
     pd.DataFrame(q).to_csv(O / "q2_q4.csv", index=False)
 
+    # DEV-3 (post hoc, after the accuracy review): Q4 stratified by disease group; disease-name composition
+    st = []
+    for lv, g in p.groupby("disease_group"):
+        a, b_ = g[g.sampled == 1], g[g.sampled == 0]
+        st.append({"stratum": lv, "n": len(g), "confirmed_sampled": int(a.confirmed.sum()), "n_sampled": len(a),
+                   "confirmed_not_sampled": int(b_.confirmed.sum()), "n_not_sampled": len(b_),
+                   "share_sampled": a.confirmed.mean() if len(a) else np.nan,
+                   "share_not_sampled": b_.confirmed.mean() if len(b_) else np.nan})
+    mh = mh_stratified(p, "disease_group", "sampled", "confirmed")
+    st.append({"stratum": "mantel_haenszel", "n": len(p), **mh})
+    pd.DataFrame(st).to_csv(O / "q4_stratified.csv", index=False)
+    (p.groupby(["disease_group", "disease"]).size().rename("n").reset_index()
+     .sort_values(["disease_group", "n"], ascending=[True, False]).to_csv(O / "disease_group_names.csv", index=False))
+
     # display pooling (single source)
     cnt = p.state.value_counts()
     pool = pd.DataFrame({"state": cnt.index, "n": cnt.values})
@@ -115,6 +129,14 @@ def main():
                    "any_unsat": u, "share_unsat_of_resulted": u / r.sum() if r.sum() else np.nan})
     t3 = pd.DataFrame(t3).sort_values(["display_state"], key=lambda x: x.eq(POOLED).astype(str) + x)
     t3.to_csv(O / "table3.csv", index=False)
+    # plan section 3: Q1 by State repeated without the State-prefix mismatches (same display pooling)
+    mm = pd.read_csv(O / "state_prefix_mismatch.csv").id
+    t3s = []
+    for lv, g in p[~p.id.isin(mm)].groupby("display_state"):
+        lo, hi = wilson(int(g.sampled.sum()), len(g))
+        t3s.append({"display_state": lv, "n": len(g), "sampled": int(g.sampled.sum()), "share_sampled": g.sampled.mean(),
+                    "lo": lo, "hi": hi})
+    pd.DataFrame(t3s).to_csv(O / "table3_sensitivity.csv", index=False)
 
     # Q5 bivariate
     p["case_band"] = case_band(p.cases)
@@ -135,6 +157,10 @@ def main():
         for k, v in g.attrs.items():
             g[k] = v
         g.to_csv(O / f"{name}.csv", index=False)
+    g = gee_sampling(p, year_categorical=True)  # DEV-3 post hoc: year as categories (non-monotonic pattern)
+    for k, v in g.attrs.items():
+        g[k] = v
+    g.to_csv(O / "gee_year_categorical.csv", index=False)
 
     # Q6 delay
     dd = pd.to_numeric(p.delay_days, errors="coerce")

@@ -20,3 +20,13 @@ Validation on the 300 blind-read outbreaks (`outputs/validation_accuracy.csv`, s
 - `act_other`: cleaning of tanks, sources, wells or hand pumps in either word order, alternative water supply given or provided, and provision of tankers.
 
 The correction is confined to these three fields: recoding all 8,111 outbreaks changed only `clinical_confirmed` (384 outbreaks), `act_other` (37) and `src_other` (6). The water attribution rules used by the other 13 fields were not changed. Development-set accuracy did not fall (`outputs/dev_accuracy_dev2.csv`). The corrected rules were written after seeing the 300 validation notes, so their scores on those 300 (`outputs/validation_accuracy_300_after_dev2_insample.csv`) are in-sample and are not used as evidence. The three corrected fields are re-validated on a fresh random 100 waterborne outbreaks (seed 3623, 25 per ID year, excluding the 300 and the feasibility weeks) with the same blind reading and blinded adjudication. A field that fails again is reported descriptively only.
+
+## DEV-3 (13 December 2026, after the full analysis; post hoc, prompted by an accuracy review of the draft)
+
+All coding stays as frozen (v0.1.0 plus DEV-2). Added analyses and outputs, each labelled post hoc in the paper:
+- Confusion matrices of the frozen rule answers against the adjudicated reference for the categorical fields of the 300 (`outputs/validation_confusion_*.csv`). They show that the rules over-assign "no result stated" to `water_result`: 33 of the 300 against 7 in the reference, including 17 of 117 reference "any unsatisfactory" results (sensitivity for an unsatisfactory result 98/117). The field passed the frozen gate (accuracy 0.900), so it was not recoded; the paper reports the share without a stated result as an upper bound and gives the reference-sample comparison.
+- Q4 stratified by disease group (Mantel-Haenszel odds ratio, `outputs/q4_stratified.csv`), because the crude comparison is confounded by disease group.
+- The Q5 model refitted with ID year as categories (`outputs/gee_year_categorical.csv`), because the year pattern is not monotonic; the number of State clusters is now written to the model outputs.
+- Q1 by State repeated without the 95 State-prefix mismatches (`outputs/table3_sensitivity.csv`). This was promised in plan section 3 and had been omitted; it is not post hoc.
+- The disease names in each disease group (`outputs/disease_group_names.csv`).
+No 2022-2025 coding rule, threshold or denominator was changed.

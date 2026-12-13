@@ -56,3 +56,37 @@ def test_gee_complete_case_and_reference_group():
     res = gee_sampling(df)
     assert res.attrs["n_used"] == n - 15 and res.attrs["n_excluded"] == 15
     assert not any("T.diarrhoeal" in t for t in res.term) and any("T.hepatitis" in t for t in res.term)
+
+
+def _synth(n=3000, seed=2):
+    rng = np.random.default_rng(seed)
+    df = pd.DataFrame({"state": rng.choice(list("ABCDEFGH"), n), "id_year": rng.choice([2022, 2023, 2024, 2025], n),
+                       "disease_group": rng.choice(["diarrhoeal", "cholera", "hepatitis", "typhoid"], n),
+                       "cases": rng.integers(1, 200, n), "deaths": rng.integers(0, 2, n)})
+    peak = (df.id_year == 2024).astype(float)
+    df["water_sampled"] = np.where(rng.random(n) < 1 / (1 + np.exp(-(0.2 + 1.0 * peak))), "yes", "no_mention")
+    return df
+
+
+def test_gee_reports_number_of_clusters():
+    res = gee_sampling(_synth())
+    assert res.attrs["n_clusters"] == 8
+
+
+def test_gee_year_categorical_terms():
+    res = gee_sampling(_synth(), year_categorical=True).set_index("term")
+    yt = [t for t in res.index if "id_year" in t]
+    assert len(yt) == 3 and not any(t == "id_year" for t in res.index)
+    t24 = [t for t in yt if "2024" in t][0]
+    assert res.loc[t24, "or"] > 2
+
+
+def test_mantel_haenszel_stratified():
+    from wot.analysis import mh_stratified
+    # two strata, OR = 2 in each, different baselines (confounded crude comparison)
+    rows = []
+    for g, (a, b, c_, d) in {"x": (40, 60, 25, 75), "y": (80, 20, 400, 200)}.items():
+        rows += [{"g": g, "e": 1, "o": 1}] * a + [{"g": g, "e": 1, "o": 0}] * b
+        rows += [{"g": g, "e": 0, "o": 1}] * c_ + [{"g": g, "e": 0, "o": 0}] * d
+    r = mh_stratified(pd.DataFrame(rows), "g", "e", "o")
+    assert r["or"] == pytest.approx(2.0, rel=0.02) and r["lo"] < 2 < r["hi"] and 0 <= r["p"] <= 1

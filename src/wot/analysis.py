@@ -32,7 +32,7 @@ def pool_small_states(df, min_n=10, col="state"):
     return out
 
 
-def gee_sampling(df, ref="diarrhoeal"):
+def gee_sampling(df, ref="diarrhoeal", year_categorical=False):
     """Logistic GEE of water sampling, exchangeable correlation clustered by State (all resolved States are clusters;
     pooling is for display only). Complete cases on cases and deaths; falls back to an independence working
     correlation (robust errors) if the exchangeable fit fails, recorded in attrs."""
@@ -47,8 +47,9 @@ def gee_sampling(df, ref="diarrhoeal"):
     d["y"] = (d.water_sampled == "yes").astype(int)
     d["log_cases"] = np.log(d.cases_n + 1)
     d["any_death"] = (d.deaths_n > 0).astype(int)
-    d["id_year"] = d.id_year.astype(int) - 2022
-    f = f"y ~ C(disease_group, Treatment(reference='{ref}')) + id_year + log_cases + any_death"
+    d["id_year"] = d.id_year.astype(int) - (0 if year_categorical else 2022)
+    yr = "C(id_year)" if year_categorical else "id_year"
+    f = f"y ~ C(disease_group, Treatment(reference='{ref}')) + {yr} + log_cases + any_death"
     structure = "exchangeable"
     try:
         m = smf.gee(f, groups="state", data=d, family=sm.families.Binomial(),
@@ -62,7 +63,7 @@ def gee_sampling(df, ref="diarrhoeal"):
     ci = m.conf_int()
     out = pd.DataFrame({"term": m.params.index, "or": np.exp(m.params.values),
                         "lo": np.exp(ci[0].values), "hi": np.exp(ci[1].values), "p": m.pvalues.values})
-    out.attrs.update(n_used=len(d), n_excluded=n_excl, structure=structure)
+    out.attrs.update(n_used=len(d), n_excluded=n_excl, structure=structure, n_clusters=int(d.state.nunique()))
     return out
 
 
@@ -75,3 +76,17 @@ def delay_summary(df, by):
                      "median": v.median() if len(v) else np.nan, "q1": v.quantile(.25) if len(v) else np.nan,
                      "q3": v.quantile(.75) if len(v) else np.nan})
     return pd.DataFrame(rows)
+
+
+def mh_stratified(df, stratum, exposure, outcome):
+    """Mantel-Haenszel pooled odds ratio of a binary outcome by a binary exposure across strata, with its 95% CI and
+    the Cochran-Mantel-Haenszel test P (statsmodels StratifiedTable). Strata lacking either exposure level are dropped."""
+    from statsmodels.stats.contingency_tables import StratifiedTable
+    tabs = []
+    for _, g in df.groupby(stratum):
+        t = pd.crosstab(g[exposure], g[outcome]).reindex(index=[1, 0], columns=[1, 0], fill_value=0)
+        if t.loc[1].sum() and t.loc[0].sum():
+            tabs.append(t.values.astype(float))
+    st = StratifiedTable(tabs)
+    lo, hi = st.oddsratio_pooled_confint()
+    return {"or": st.oddsratio_pooled, "lo": lo, "hi": hi, "p": st.test_null_odds().pvalue, "n_strata": len(tabs)}

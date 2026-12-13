@@ -1,0 +1,5 @@
+reference,not_stated,pending,positive,tested_negative
+not_stated,105,0,0,0
+pending,6,6,0,0
+positive,3,2,95,0
+tested_negative,11,10,5,57

@@ -1,0 +1,61 @@
+disease_group,disease,n
+cholera,Cholera,274
+diarrhoeal,Acute Diarrheal Disease,2160
+diarrhoeal,Acute Diarrhoeal Disease,235
+diarrhoeal,Acute Gastroenteritis,28
+diarrhoeal,Acute Gastroenterit is,25
+diarrhoeal,Acute Gastroenteriti s,16
+diarrhoeal,Shigellosis,12
+diarrhoeal,Acute Gastroenter itis,10
+diarrhoeal,Acute Diarrheal Diseases,9
+diarrhoeal,Acute Gastroenteri tis,9
+diarrhoeal,Dysentery,7
+diarrhoeal,Acute Diarrheal Disease (Shigella),4
+diarrhoeal,Acute Diarrheal Disease (Norovirus),3
+diarrhoeal,Acute Diarrhea Disease,2
+diarrhoeal,Acute Gastroente ritis,2
+diarrhoeal,Acute Gastroenterit is (Norovirus),2
+diarrhoeal,Shigella,2
+diarrhoeal,Acute Diarrheal Disease (Klebsiella),1
+diarrhoeal,Acute Diarrheal Disease (Shigellosis),1
+diarrhoeal,Acute Diarrheal Disease States have been public domain and,1
+diarrhoeal,Acute Diarrhoeal,1
+diarrhoeal,Acute Diarrhoeal Disease Acute Diarrhoeal Disease,1
+diarrhoeal,Acute Diarrhoeal Disease COVID-19,1
+diarrhoeal,Acute Diarrhoeal Disease States have been on public domain and,1
+diarrhoeal,Acute Gastro- Enteritis,1
+diarrhoeal,Acute Gastroenteriti,1
+diarrhoeal,Acute diarrheal Disease,1
+diarrhoeal,Dysentery (Shigella),1
+diarrhoeal,Malaria Acute Diarrheal Disease,1
+diarrhoeal,Noro Virus,1
+hepatitis,Hepatitis A,536
+hepatitis,Jaundice,49
+hepatitis,Hepatitis-A,12
+hepatitis,Acute Hepatitis A,7
+hepatitis,Hepatitis A & E,7
+hepatitis,Hepatitis E,5
+hepatitis,Hepatitis A&E,4
+hepatitis,Acute Hepatitis-A,2
+hepatitis,Suspected Hepatitis,2
+hepatitis,Viral Hepatitis A,2
+hepatitis,Acute Hepatitis,1
+hepatitis,Acute Hepatitis E,1
+hepatitis,Hepatitis A States have been public domain and,1
+hepatitis,Hepatitis A and E,1
+hepatitis,Hepatitis A/E,1
+hepatitis,Hepatitis E COVID-19,1
+hepatitis,Jaundice of < 4 weeks,1
+hepatitis,Suspected Acute Hepatitis,1
+hepatitis,Suspected Acute Viral Hepatitis,1
+hepatitis,Suspected Typhoid Acute Diarrheal Disease Hepatitis A Hepatitis A,1
+hepatitis,Suspected Typhoid Hepatitis A,1
+hepatitis,Typhoid & Hepatitis E,1
+hepatitis,Viral Hepatitis,1
+hepatitis,Viral Hepatitis A & E,1
+typhoid,Typhoid,73
+typhoid,Suspected Typhoid,28
+typhoid,Paratyphoid,9
+typhoid,Acute Diarrheal Disease Typhoid,1
+typhoid,Enteric fever,1
+typhoid,Typhoid Fever,1

@@ -35,7 +35,9 @@ def test_fig2_bands_sum_to_one_and_medians_match_delay_table():
 def test_supplement_sheets():
     wb = load_workbook(O / "supplement.xlsx", read_only=True)
     need = {"definitions", "development accuracy", "validation accuracy", "missing weeks", "parse audit",
-            "de-duplication", "disease names", "state-prefix mismatch", "deviations"}
+            "de-duplication", "disease names", "state-prefix mismatch", "deviations", "confusion water_result",
+            "confusion clinical_confirmed", "Q4 by disease group", "disease group names", "Q5 GEE year categories",
+            "Table 3 sensitivity"}
     assert need <= set(wb.sheetnames)
 
 

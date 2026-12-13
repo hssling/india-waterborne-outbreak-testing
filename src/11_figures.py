@@ -100,6 +100,15 @@ def supplement():
         "Q5 GEE sensitivity": pd.read_csv(O / "gee_sensitivity.csv"),
         "Q6 delay": pd.read_csv(O / "delay.csv"),
         "Q6 delays excluded": pd.read_csv(O / "delay_excluded.csv"),
+        "confusion water_result": pd.read_csv(O / "validation_confusion_water_result.csv"),
+        "confusion clinical_confirmed": pd.read_csv(O / "validation_confusion_clinical_confirmed.csv"),
+        "confusion water_sampled": pd.read_csv(O / "validation_confusion_water_sampled.csv"),
+        "confusion test_method": pd.read_csv(O / "validation_confusion_test_method.csv"),
+        "confusion water_lab_type": pd.read_csv(O / "validation_confusion_water_lab_type.csv"),
+        "Q4 by disease group": pd.read_csv(O / "q4_stratified.csv"),
+        "disease group names": pd.read_csv(O / "disease_group_names.csv"),
+        "Q5 GEE year categories": pd.read_csv(O / "gee_year_categorical.csv"),
+        "Table 3 sensitivity": pd.read_csv(O / "table3_sensitivity.csv"),
         "deviations": pd.DataFrame({"deviations log": dev_lines}),
     }
     with pd.ExcelWriter(O / "supplement.xlsx", engine="openpyxl") as w:
