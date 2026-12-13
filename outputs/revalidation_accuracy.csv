@@ -1,0 +1,4 @@
+field,n,accuracy,kappa,kappa_used,passes
+clinical_confirmed,100,0.96,0.9410898379970545,True,True
+src_other,100,1.0,1.0,False,True
+act_other,100,1.0,1.0,False,True

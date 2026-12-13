@@ -1,0 +1,8 @@
+field,n,agreement
+state,300,1.0
+district,300,0.99
+disease,300,0.9933333333333333
+cases,300,1.0
+deaths,300,1.0
+start_date,300,1.0
+report_date,300,1.0
