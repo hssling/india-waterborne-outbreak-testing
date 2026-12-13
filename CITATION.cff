@@ -3,6 +3,8 @@ message: "If you use this code, its outputs or its analysis plan, please cite it
 title: "Was the water tested? Water sampling in India's waterborne outbreak investigations, 2022-2025"
 type: software
 version: "0.1.0"
+doi: "10.5281/zenodo.25157532"
+date-released: "2026-12-13"
 authors:
   - family-names: "Siddalingaiah"
     given-names: "H S"

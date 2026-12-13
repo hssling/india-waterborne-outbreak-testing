@@ -32,4 +32,4 @@ Code: MIT (`LICENSE`). Derived aggregate outputs: CC BY 4.0 (`LICENSE-DATA`).
 
 ## Citation
 
-See `CITATION.cff`. The DOI is added at the first release.
+See `CITATION.cff`. Analysis plan v0.1.0 (pre-registration): https://doi.org/10.5281/zenodo.25157532 (all versions: 10.5281/zenodo.25157531).
