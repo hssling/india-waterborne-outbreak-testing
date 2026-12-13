@@ -109,3 +109,13 @@ def test_score_flags_sparse_and_counts():
     assert not s.loc["src_tanker", "kappa_used"] and not s.loc["n_water_samples", "kappa_used"]
     assert s.loc["water_sampled", "passes"]
     assert s.loc["src_tanker", "passes"]  # accuracy 0.97 decides
+
+
+def test_kappa_used_for_multiclass_field_with_one_rare_class():
+    ids = [f"X/{i}" for i in range(100)]
+    rule = _coded(ids)
+    ref = _coded(ids)
+    ref.loc[:39, "water_sampled"] = "no_mention"
+    ref.loc[40, "water_sampled"] = "stated_not_done"
+    s = score(rule, ref).set_index("field")
+    assert s.loc["water_sampled", "kappa_used"]

@@ -76,7 +76,7 @@ def score(rule: pd.DataFrame, reference: pd.DataFrame, acc_min=0.90, kappa_min=0
         acc = sum(p == q for p, q in zip(x, y)) / len(ids) if len(ids) else float("nan")
         kap = 1.0 if x == y else cohen_kappa_score(x, y)
         counts = pd.Series(y).value_counts()
-        used = f not in COUNTS and len(counts) > 1 and counts.min() >= sparse
+        used = f not in COUNTS and int((counts >= sparse).sum()) >= 2
         ok = acc >= acc_min and (kap >= kappa_min if used else True)
         rows.append({"field": f, "n": len(ids), "accuracy": acc, "kappa": kap, "kappa_used": used, "passes": ok})
     return pd.DataFrame(rows)
