@@ -29,3 +29,22 @@ def test_packets_carry_no_rule_output():
         for v in CODED_VALUES:
             assert v not in body, v
         assert t.count("\n## ") == 100
+
+
+REVAL = ROOT / "data" / "revalidation_ids.csv"
+
+
+@pytest.mark.skipif(not REVAL.exists(), reason="re-validation sample not drawn yet")
+def test_revalidation_100_fresh_waterborne():
+    r = pd.read_csv(REVAL)
+    s = pd.read_csv(IDS)
+    o = pd.read_csv(ROOT / "outputs" / "outbreaks_coded.csv").set_index("id")
+    assert len(r) == 100 and r.id.is_unique and not set(r.id) & set(s.id)
+    assert r.id_year.value_counts().to_dict() == {2022: 25, 2023: 25, 2024: 25, 2025: 25}
+    assert (o.loc[r.id, "disease_class"] == "waterborne").all()
+    wk = o.loc[r.id, "first_report"].str.extract(r"(\d{4})-w(\d+)").astype(int)
+    assert not any((a, b) in FEAS for a, b in zip(wk[0], wk[1]))
+    t = (ROOT / "data_local" / "revalidation_packet.md").read_text(encoding="utf-8")
+    body = t.split("## ", 1)[1]
+    for v in CODED_VALUES:
+        assert v not in body, v

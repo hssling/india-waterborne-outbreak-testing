@@ -59,6 +59,17 @@ ACT = {
     "act_other": re.compile(r"alternat|parapet|clean(?:ed|ing)? (?:of )?(?:the )?(?:area of )?(?:hand ?pump|tube ?well|well|tank)"
                             r"|premises were cleaned|desilt|flushing", I),
 }
+# DEV-2 (after validation): clinical negatives, clinical organisms, unspecified sources and other water actions
+CLIN_NEG = re.compile(r"negative|no (?:\w+[- ]?){0,2}(?:pathogens?|pathogenic|organisms?|microorganisms?|bacteria|growth|bacilli)"
+                      r"|not show|commensal|dry swab|no pathogen|\bnormal\b|sterile|none of the samples", I)
+CLIN2 = re.compile(r"(?:stools?|blood|serum|sera|urine|vomitus|rectal)\s*(?:(?:&|and)\s*\w+\s+)?(?:samples?|specimens?|culture)"
+                   r"|swabs?\b|igm|elisa|widal|typhi|\bhav\b|\bhev\b|serolog", I)
+CLIN_ORG = re.compile(r"hepatitis|\bhav\b|\bhev\b|cholera|vibrio|shigell|salmonell|typh|rota|noro|klebsiell|aeromonas", I)
+CONTAM_SRC2 = re.compile(r"contaminated (?:food\s*(?:and|&)\s*)?(?:drinking )?water|water consumed from", I)
+ACT_OTHER2 = re.compile(r"(?:tanks?|sources?|wells?|hand ?pumps?)\s+(?:\w+\s+){0,2}(?:were |was |has been |have been |had been )?"
+                        r"clean|clean(?:ed|ing)? (?:of )?(?:the )?(?:\w+ ){0,2}(?:tanks?|wells?|sources?|hand ?pumps?)"
+                        r"|(?:water )?supply (?:\w+ ){0,4}(?:was |were )?(?:given|provided|arranged|ensured)"
+                        r"|provision of (?:\w+ )?(?:tankers?|water)|tankers? (?:were |was )?(?:provided|arranged|deployed)", I)
 ACT_NEG = re.compile(r"\bnot\b|irregular|education|regarding|informed", I)
 
 
@@ -248,14 +259,30 @@ def code_note(note: str) -> dict:
 
     # clinical confirmation
     states = set()
-    for c, subj in _attributed(note):
-        if subj in ("clin", "both") or (subj == "other" and ORG.search(c) and POS.search(c)
-                              and re.search(r"sample|tested|found", c, I)):
-            if NEG.search(c):
+    sents = _sentences(note)
+    pairs = _attributed(note)
+    k = 0
+    for si, sent in enumerate(sents):
+        both_here = bool(WATER_SAMPLE.search(sent) and CLIN2.search(sent))
+        both_prev = si > 0 and bool(WATER_SAMPLE.search(sents[si - 1]) and CLIN2.search(sents[si - 1]))
+        sent_sent = re.search(r"awaited|pending|collected|sent|taken", sent, I)
+        for _ in _clauses(sent):
+            c, subj = pairs[k]
+            k += 1
+            no_water = not re.search(r"water", c, I)
+            consider = (subj in ("clin", "both")
+                        or (subj == "other" and ORG.search(c) and POS.search(c) and re.search(r"sample|tested|found", c, I))
+                        or (CLIN2.search(c) and WATER_SAMPLE.search(c))
+                        or (no_water and CLIN2.search(c))
+                        or (no_water and (both_here or both_prev) and CLIN_NEG.search(c))
+                        or (no_water and CLIN_ORG.search(c) and POS.search(c) and re.search(r"sample|tested|found|showed", c, I)))
+            if not consider:
+                continue
+            if CLIN_NEG.search(c):
                 states.add("tested_negative")
-            elif POS.search(c):
+            elif POS.search(c) and (no_water or CLIN_ORG.search(c)):
                 states.add("positive")
-            elif re.search(r"awaited|pending|collected|sent|taken", c, I):
+            elif re.search(r"awaited|pending|collected|sent|taken", c, I) or (CLIN2.search(c) and sent_sent):
                 states.add("pending")
     for st in ("positive", "tested_negative", "pending"):
         if st in states:
@@ -266,13 +293,13 @@ def code_note(note: str) -> dict:
 
     for f, rx in SRC.items():
         r[f] = int(bool(rx.search(note)))
-    if not any(r[f] for f in SRC) and CONTAM_SRC.search(note):
+    if not any(r[f] for f in SRC) and (CONTAM_SRC.search(note) or CONTAM_SRC2.search(note)):
         r["src_other"] = 1
     for f, rx in ACT.items():
         hit = 0
         for sent in _sentences(note):
             for c in _clauses(sent):
-                if rx.search(c) and not ACT_NEG.search(c):
+                if (rx.search(c) or (f == "act_other" and ACT_OTHER2.search(c))) and not ACT_NEG.search(c):
                     hit = 1
         r[f] = hit
     return r
