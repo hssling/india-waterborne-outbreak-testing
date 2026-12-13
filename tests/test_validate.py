@@ -61,3 +61,51 @@ def test_counts_blank_equal_blank():
     r["n_unsatisfactory"] = ""
     ref["n_unsatisfactory"] = ""
     assert score(r, ref).set_index("field").loc["n_unsatisfactory", "accuracy"] == 1.0
+
+
+def _coded(ids, **over):
+    base = {f: "0" for f in ALL_FIELDS}
+    base.update(water_sampled="yes", n_water_samples="3", n_unsatisfactory="1", water_result="any_unsatisfactory",
+                test_method="not_stated", water_lab_type="dphl", clinical_confirmed="not_stated")
+    base.update(over)
+    return pd.DataFrame([{"id": i, **base} for i in ids])
+
+
+def test_norm_treats_3_and_3_0_alike():
+    from wot.validate import _norm
+    assert _norm(3.0) == _norm("3") == "3" and _norm(float("nan")) == ""
+
+
+def test_ab_sheet_hides_source_and_balances():
+    from wot.validate import ab_sheet
+    ids = [f"X/{i}" for i in range(400)]
+    rule, reader = _coded(ids), _coded(ids, water_lab_type="other")
+    sheet, key = ab_sheet(rule, reader, seed=3625)
+    assert list(sheet.columns) == ["row", "id", "field", "A", "B", "decision", "reason"]
+    assert len(sheet) == 400 and set(sheet.field) == {"water_lab_type"}
+    share = (key.A_is == "rule").mean()
+    assert 0.4 < share < 0.6
+
+
+def test_apply_adjudication_builds_reference():
+    from wot.validate import ab_sheet, apply_adjudication
+    rule, reader = _coded(["a", "b"]), _coded(["a", "b"], water_lab_type="other")
+    sheet, key = ab_sheet(rule, reader, seed=1)
+    sheet["decision"] = ["A", "third:medical_college"]
+    ref = apply_adjudication(rule, reader, sheet, key).set_index("id")
+    first = sheet.iloc[0]
+    expect_a = "dphl" if key.set_index("row").loc[first.row, "A_is"] == "rule" else "other"
+    assert ref.loc[first.id, "water_lab_type"] == expect_a
+    assert ref.loc[sheet.iloc[1].id, "water_lab_type"] == "medical_college"
+    assert ref.loc["a", "water_sampled"] == "yes"
+
+
+def test_score_flags_sparse_and_counts():
+    ids = [f"X/{i}" for i in range(100)]
+    rule = _coded(ids)
+    ref = _coded(ids)
+    ref.loc[:2, "src_tanker"] = "1"
+    s = score(rule, ref).set_index("field")
+    assert not s.loc["src_tanker", "kappa_used"] and not s.loc["n_water_samples", "kappa_used"]
+    assert s.loc["water_sampled", "passes"]
+    assert s.loc["src_tanker", "passes"]  # accuracy 0.97 decides

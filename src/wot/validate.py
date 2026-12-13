@@ -40,7 +40,18 @@ def reader_packet(sample: pd.DataFrame, notes: dict) -> str:
 
 
 def _norm(x):
-    return "" if pd.isna(x) else str(x).strip()
+    if x is None or (isinstance(x, float) and pd.isna(x)):
+        return ""
+    t = str(x).strip()
+    if t.lower() == "nan":
+        return ""
+    try:
+        f = float(t)
+        if f.is_integer():
+            return str(int(f))
+    except ValueError:
+        pass
+    return t
 
 
 def compare(rule: pd.DataFrame, other: pd.DataFrame) -> pd.DataFrame:
@@ -53,7 +64,9 @@ def compare(rule: pd.DataFrame, other: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["id", "field", "rule", "other"])
 
 
-def score(rule: pd.DataFrame, reference: pd.DataFrame) -> pd.DataFrame:
+def score(rule: pd.DataFrame, reference: pd.DataFrame, acc_min=0.90, kappa_min=0.80, sparse=5) -> pd.DataFrame:
+    """Accuracy and kappa per field against the reference. Counts are scored on accuracy alone; kappa is not used where
+    the reference minority class has fewer than `sparse` entries (flagged by kappa_used = False)."""
     a, b = rule.set_index("id"), reference.set_index("id")
     ids = a.index.intersection(b.index)
     rows = []
@@ -62,5 +75,41 @@ def score(rule: pd.DataFrame, reference: pd.DataFrame) -> pd.DataFrame:
         y = [_norm(v) for v in b.loc[ids, f]]
         acc = sum(p == q for p, q in zip(x, y)) / len(ids) if len(ids) else float("nan")
         kap = 1.0 if x == y else cohen_kappa_score(x, y)
-        rows.append({"field": f, "n": len(ids), "accuracy": acc, "kappa": kap})
+        counts = pd.Series(y).value_counts()
+        used = f not in COUNTS and len(counts) > 1 and counts.min() >= sparse
+        ok = acc >= acc_min and (kap >= kappa_min if used else True)
+        rows.append({"field": f, "n": len(ids), "accuracy": acc, "kappa": kap, "kappa_used": used, "passes": ok})
     return pd.DataFrame(rows)
+
+
+def ab_sheet(rule: pd.DataFrame, reader: pd.DataFrame, seed: int):
+    """Disagreements as A/B pairs in random order; the key saying which side is the rule is returned separately."""
+    import numpy as np
+    d = compare(rule, reader).reset_index(drop=True)
+    rng = np.random.default_rng(seed)
+    flip = rng.random(len(d)) < 0.5
+    sheet = pd.DataFrame({"row": range(1, len(d) + 1), "id": d.id, "field": d.field,
+                          "A": np.where(flip, d.other, d.rule), "B": np.where(flip, d.rule, d.other),
+                          "decision": "", "reason": ""})
+    key = pd.DataFrame({"row": sheet.row, "A_is": np.where(flip, "reader", "rule")})
+    return sheet, key
+
+
+def apply_adjudication(rule, reader, sheet, key) -> pd.DataFrame:
+    """Reference = agreed values, with each disagreement replaced by the adjudicated choice (A, B or 'third:<value>')."""
+    ref = rule.copy().set_index("id")
+    for c in ref.columns:
+        ref[c] = ref[c].map(_norm)
+    k = key.set_index("row").A_is
+    for r in sheet.itertuples():
+        dec = str(r.decision).strip()
+        if dec == "A":
+            val = r.A
+        elif dec == "B":
+            val = r.B
+        elif dec.startswith("third:"):
+            val = dec.split(":", 1)[1]
+        else:
+            raise ValueError(f"row {r.row}: no decision")
+        ref.at[r.id, r.field] = _norm(val)
+    return ref.reset_index()
