@@ -1,0 +1,13 @@
+disease_class,id_year,n,cases,deaths,section_current,section_late,section_follow_up
+food_poisoning,2022,204,10045,6,187,17,0
+food_poisoning,2023,181,10717,7,162,18,1
+food_poisoning,2024,350,18796,54,326,22,2
+food_poisoning,2025,360,18970,23,325,27,8
+other,2022,402,7060,85,264,128,10
+other,2023,949,27205,222,663,280,6
+other,2024,1181,27275,341,984,186,11
+other,2025,918,20101,168,738,134,46
+waterborne,2022,421,16796,63,343,72,6
+waterborne,2023,670,29979,79,574,91,5
+waterborne,2024,1484,63707,246,1362,118,4
+waterborne,2025,991,36250,107,844,82,65

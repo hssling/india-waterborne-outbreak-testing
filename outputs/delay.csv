@@ -1,0 +1,37 @@
+dimension,level,n,n_missing,median,q1,q3
+all,all,3107,0,1.0,0.0,2.0
+id_year,2022,338,0,1.0,1.0,3.0
+id_year,2023,568,0,1.0,0.0,2.0
+id_year,2024,1359,0,1.0,0.0,2.0
+id_year,2025,842,0,1.0,0.0,2.0
+disease_group,cholera,243,0,1.0,0.0,2.0
+disease_group,diarrhoeal,2232,0,1.0,0.0,2.0
+disease_group,hepatitis,543,0,1.0,0.0,2.0
+disease_group,typhoid,89,0,0.0,0.0,3.0
+state,Andhra Pradesh,80,0,2.5,1.0,4.0
+state,Arunachal Pradesh,16,0,0.5,0.0,1.25
+state,Assam,129,0,1.0,0.0,1.0
+state,Bihar,76,0,1.0,0.0,2.0
+state,Chhattisgarh,246,0,1.0,0.0,2.0
+state,Dadra and Nagar Haveli and Daman and Diu,6,0,0.0,0.0,0.75
+state,Gujarat,170,0,0.0,0.0,1.0
+state,Haryana,37,0,0.0,0.0,1.0
+state,Himachal Pradesh,20,0,1.0,0.75,2.25
+state,Jammu and Kashmir,146,0,0.0,0.0,1.0
+state,Jharkhand,118,0,1.0,0.0,2.0
+state,Karnataka,293,0,1.0,0.0,2.0
+state,Kerala,366,0,1.0,0.0,3.0
+state,Madhya Pradesh,284,0,0.5,0.0,1.0
+state,Maharashtra,190,0,1.0,0.0,2.0
+state,Manipur,7,0,0.0,0.0,1.0
+state,Meghalaya,23,0,1.0,0.0,4.0
+state,Mizoram,8,0,1.0,0.75,1.0
+state,Odisha,325,0,1.0,0.0,2.0
+state,Pooled (fewer than 10 outbreaks),34,0,1.0,0.0,3.0
+state,Punjab,38,0,2.0,0.0,4.0
+state,Rajasthan,23,0,1.0,0.5,2.5
+state,Tamil Nadu,170,0,1.0,0.0,2.0
+state,Telangana,23,0,1.0,0.0,2.5
+state,Uttar Pradesh,112,0,2.0,1.0,3.0
+state,Uttarakhand,24,0,2.0,1.0,4.0
+state,West Bengal,143,0,1.0,0.0,1.5

@@ -1,0 +1,14 @@
+id,state,disease,start_date,report_date,delay_days
+GJ/AND/2022/10/060,Gujarat,Acute Gastroenteritis,2022-03-05,2022-03-03,-2.0
+TL/HYD/2022/14/130,Telangana,Acute Diarrheal Disease,2022-04-08,2022-04-07,-1.0
+GJ/COU/2022/22/355,Gujarat,Acute Diarrheal Disease,2022-06-29,2022-06-04,-25.0
+UK/DEH/2022/34/676,Uttarakhand,Acute Diarrheal Disease,2021-07-29,2022-08-24,391.0
+KL/MLP/2023/01/07,Kerala,Hepatitis A,2022-11-11,2022-01-06,-309.0
+KN/UDU/2023/24/528,Karnataka,Acute Diarrheal Disease,2023-06-16,2023-06-15,-1.0
+KL/THI/2023/39/1334,Kerala,Acute Diarrheal Disease,2023-09-27,2023-09-25,-2.0
+KL/MLP/2023/40/1373,Kerala,Acute Diarrheal Disease,2023-10-05,2023-05-07,-151.0
+OR/MBJ/2023/45/1624,Odisha,Acute Diarrheal Disease,2023-11-10,2023-11-09,-1.0
+KL/MLP/2024/12/535,Kerala,Hepatitis A,2024-03-26,2024-03-25,-1.0
+OR/MBJ/2024/25/1293,Odisha,Acute Diarrheal Disease,2024-06-20,2024-06-19,-1.0
+GJ/AHM/2024/28/1462,Gujarat,Acute Diarrheal Disease,2024-07-10,2024-07-09,-1.0
+GJ/MAH/2025/49/2166,Gujarat,Hepatitis A,2025-12-03,2025-12-02,-1.0
