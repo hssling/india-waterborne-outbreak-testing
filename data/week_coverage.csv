@@ -1,0 +1,5 @@
+year,listed_weeks,missing_weeks,note
+2022,52,,
+2023,49,15;51;52,"plain-name retry 15:found,51:HTTPError,52:HTTPError"
+2024,52,,
+2025,52,,
