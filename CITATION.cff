@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, its outputs or its analysis plan, please cite it as below."
+title: "Was the water tested? Water sampling in India's waterborne outbreak investigations, 2022-2025"
+type: software
+version: "0.0.0"
+authors:
+  - family-names: "Siddalingaiah"
+    given-names: "H S"
+    orcid: "https://orcid.org/0000-0002-4771-8285"
+    affiliation: "Shridevi Institute of Medical Sciences and Research Hospital, Tumkur, Karnataka, India"
+license: MIT
+repository-code: "https://github.com/hssling/india-waterborne-outbreak-testing"
+keywords:
+  - "waterborne outbreaks"
+  - "drinking water testing"
+  - "outbreak investigation"
+  - "IDSP"
+  - "surveillance"
+  - "One Health"
+  - "India"
