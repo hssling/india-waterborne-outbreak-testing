@@ -7,10 +7,10 @@ from wot.fields import VOCAB, COUNTS, INDICATORS, ALL_FIELDS
 DEFINITIONS = """Rules for reading (apply to the notes only; when the note does not say, choose the 'no mention' / 'not stated' value):
 - water_sampled: yes (drinking-water samples collected or tested) | no_mention | stated_not_done (the note says no water sample was taken).
 - n_water_samples: number of water samples stated (digits only), blank if not stated. n_unsatisfactory: number stated unfit / non-potable / unsatisfactory / contaminated / coliform or E. coli positive; 0 if all stated satisfactory; blank if not stated.
-- water_result: any_unsatisfactory | all_satisfactory | pending (sent, result awaited) | no_result_stated | not_applicable (water not sampled).
+- water_result: any_unsatisfactory | all_satisfactory | pending (the note says the water result is awaited or pending) | no_result_stated (water sampled or sent, but no result and no 'awaited') | not_applicable (water not sampled).
 - test_method: mpn | h2s | culture | other | not_stated | not_applicable.
 - water_lab_type: dphl (district public health laboratory) | medical_college | phed_jal_shakti (PHED, Jal Shakti, water board or water-supply department laboratory) | other | not_stated | not_applicable.
-- clinical_confirmed: positive (a pathogen found in stool, blood, serum or rectal swab) | tested_negative | pending | not_stated.
+- clinical_confirmed: positive (a pathogen found in stool, blood, serum or rectal swab) | tested_negative | pending (patient samples collected or sent, no result given) | not_stated.
 - 0/1 indicators. Source attributed in the note: src_pipeline (leak, cross-connection, sewage mixing in pipeline), src_well_handpump, src_open (pond, river, stream, open well, spring), src_tanker, src_other. Action recorded: act_chlorination (chlorination, bleaching powder, halogen or chlorine tablets), act_pipeline_repair, act_source_closure (source closed, sealed or disinfected and stopped), act_other (any other water-related action)."""
 
 

@@ -17,7 +17,7 @@ DN/DNH/2017/41/1441|2017|41,no_mention,not_applicable,not_applicable,not_applica
 GJ/GAN/2017/23/0838|2017|23,yes,any_unsatisfactory,not_stated,phed_jal_shakti,not_stated,6,2,0,0,0,0,0,1,0,0,0
 GJ/KHD/2017/49/1653|2017|49,no_mention,not_applicable,not_applicable,not_applicable,not_stated,,,0,0,0,0,0,0,0,0,0
 GJ/RJK/2017/9/0252|2017|9,yes,all_satisfactory,not_stated,other,tested_negative,2,0,0,0,0,0,0,0,0,0,0
-HP/KNG/2017/51/1681|2017|51,no_mention,not_applicable,not_applicable,not_applicable,not_stated,,,0,0,0,0,1,0,0,0,0
+HP/KNG/2017/51/1681|2017|51,no_mention,not_applicable,not_applicable,not_applicable,not_stated,,,0,0,1,0,0,0,0,0,0
 HR/YNN/2017/17/0587|2017|17,yes,any_unsatisfactory,not_stated,dphl,positive,6,3,0,0,0,0,1,0,0,0,0
 JK/KWR/2017/30/1092|2017|30,no_mention,not_applicable,not_applicable,not_applicable,tested_negative,,,0,0,0,0,0,0,0,0,0
 JK/LDK/2017/37/1331|2017|37,yes,pending,not_stated,not_stated,not_stated,,,0,0,0,0,0,0,0,0,0
@@ -66,7 +66,7 @@ HR/YNN/2018/25/869|2018|25,yes,any_unsatisfactory,not_stated,not_stated,not_stat
 JK/BML/2018/25/873|2018|25,yes,pending,not_stated,other,pending,2,,0,0,0,0,0,0,0,0,0
 JK/UDP/2018/25/902|2018|25,yes,all_satisfactory,not_stated,phed_jal_shakti,not_stated,3,0,0,0,0,0,0,1,0,0,0
 KL/CNR/2018/33/1171|2018|33,no_mention,not_applicable,not_applicable,not_applicable,pending,,,0,0,0,0,0,1,0,0,0
-KL/KOZ/2018/14/442|2018|14,no_mention,not_applicable,not_applicable,not_applicable,pending,,,0,0,1,0,0,1,0,0,0
+KL/KOZ/2018/14/442|2018|14,no_mention,not_applicable,not_applicable,not_applicable,pending,,,0,1,0,0,0,1,0,0,0
 KL/KTM/2018/46/1487|2018|46,no_mention,not_applicable,not_applicable,not_applicable,pending,,,0,0,0,0,0,1,0,0,0
 KL/PLK/2018/40/1336|2018|40,yes,any_unsatisfactory,not_stated,other,positive,3,3,0,0,0,0,0,1,0,0,0
 KL/TRC/2018/21/707|2018|21,no_mention,not_applicable,not_applicable,not_applicable,positive,,,0,0,0,0,0,0,0,0,0
@@ -78,11 +78,11 @@ KN/KRW/2018/41/1355|2018|41,no_mention,not_applicable,not_applicable,not_applica
 KN/SHI/2018/06/0146|2018|6,yes,any_unsatisfactory,not_stated,other,positive,10,7,0,0,0,0,0,1,0,0,0
 MH/AMR/2018/42/1385|2018|42,no_mention,not_applicable,not_applicable,not_applicable,not_stated,,,0,0,0,0,0,0,0,0,0
 MH/NAN/2018/03/0067|2018|3,yes,pending,not_stated,not_stated,pending,14,,0,0,0,0,0,0,0,0,0
-MH/NAS/2018/27/961|2018|28,yes,pending,not_stated,dphl,tested_negative,2,,0,0,1,0,0,0,0,0,1
+MH/NAS/2018/27/961|2018|28,yes,pending,not_stated,dphl,tested_negative,2,,0,1,0,0,0,0,0,0,1
 MH/NDB/2018/42/1379|2018|42,no_mention,not_applicable,not_applicable,not_applicable,not_stated,,,0,0,0,0,0,0,0,0,0
 MP/GWL/2018/34/1179|2018|34,yes,all_satisfactory,not_stated,phed_jal_shakti,positive,,0,0,0,0,0,0,0,0,0,0
-MP/KHR/2018/27/985|2018|27,yes,all_satisfactory,mpn,phed_jal_shakti,tested_negative,3,0,1,0,0,0,1,1,0,0,0
-MP/SNA/2018/35/1201|2018|35,yes,pending,not_stated,phed_jal_shakti,not_stated,,,0,0,1,0,0,0,0,0,0
+MP/KHR/2018/27/985|2018|27,yes,all_satisfactory,mpn,phed_jal_shakti,tested_negative,3,0,1,1,0,0,0,1,0,0,0
+MP/SNA/2018/35/1201|2018|35,yes,pending,not_stated,phed_jal_shakti,not_stated,,,0,1,0,0,0,0,0,0,0
 MZ/LNG/2018/12/349|2018|12,no_mention,not_applicable,not_applicable,not_applicable,positive,,,0,0,0,0,0,0,0,0,0
 OMP/MNA/2018/35/1197|2018|35,no_mention,not_applicable,not_applicable,not_applicable,positive,,,0,0,0,0,0,0,0,0,0
 OR/KLN/2018/28/1010|2018|28,yes,no_result_stated,not_stated,not_stated,not_stated,,,0,0,0,0,1,1,0,0,0
@@ -99,7 +99,7 @@ TN/VEL/2018/38/1270|2018|38,no_mention,not_applicable,not_applicable,not_applica
 TN/VIR/2018/07/0192|2018|7,yes,any_unsatisfactory,not_stated,phed_jal_shakti,positive,9,3,1,0,0,0,0,1,0,0,1
 UA/RDP/2018/17/567|2018|17,yes,any_unsatisfactory,not_stated,phed_jal_shakti,tested_negative,1,1,0,0,0,0,0,0,0,0,0
 WB/NCP/2018/34/1186|2018|34,yes,pending,not_stated,other,pending,3,,0,0,0,0,0,1,0,0,0
-AP/KUR/2019/50/1624|2019|50,yes,pending,not_stated,other,not_stated,2,,0,0,0,0,0,0,0,0,0
+AP/KUR/2019/50/1624|2019|50,yes,no_result_stated,not_stated,other,not_stated,2,,0,0,0,0,0,0,0,0,0
 AS/JRT/2019/11/0252|2019|11,no_mention,not_applicable,not_applicable,not_applicable,pending,,,0,0,1,0,0,0,0,0,0
 AS/KAD/2019/39/1262|2019|39,yes,all_satisfactory,not_stated,dphl,not_stated,2,0,0,0,0,0,0,0,0,0,0
 BH/MZP/2019/41/1318|2019|41,no_mention,not_applicable,not_applicable,not_applicable,not_stated,,,0,0,0,0,0,0,0,0,0
@@ -135,11 +135,11 @@ MP/DHR/2019/24/0649|2019|24,no_mention,not_applicable,not_applicable,not_applica
 MP/JBL/2019/31/0981|2019|31,yes,any_unsatisfactory,not_stated,phed_jal_shakti,not_stated,2,2,0,1,0,0,0,1,0,0,1
 OR/BSR/2019/33/1020|2019|33,yes,any_unsatisfactory,not_stated,dphl,tested_negative,4,3,0,0,0,0,0,1,0,0,0
 OR/BSR/2019/45/1502|2019|45,yes,any_unsatisfactory,not_stated,dphl,positive,5,4,1,0,0,0,0,1,0,0,0
-OR/ERN/2019/23/0598|2019|23,yes,pending,not_stated,not_stated,pending,5,,0,1,0,0,0,1,0,0,1
-OR/GJM/2019/40/1290|2019|40,yes,pending,not_stated,medical_college,pending,3,,1,0,0,0,0,1,0,0,0
+OR/ERN/2019/23/0598|2019|23,yes,no_result_stated,not_stated,not_stated,pending,5,,0,1,0,0,0,1,0,0,1
+OR/GJM/2019/40/1290|2019|40,yes,pending,not_stated,medical_college,pending,3,,1,1,0,0,0,1,0,0,0
 OR/KLN/2019/19/0492|2020|19,yes,pending,not_stated,dphl,not_stated,3,,0,0,0,0,0,0,0,0,0
 OR/KLN/2019/40/1289|2019|40,yes,pending,not_stated,dphl,pending,3,,0,0,0,0,0,1,0,0,0
-OR/MBJ/2019/35/1096|2019|35,yes,any_unsatisfactory,not_stated,dphl,positive,3,1,0,0,0,0,0,1,0,0,0
+OR/MBJ/2019/35/1096|2019|35,yes,any_unsatisfactory,not_stated,dphl,positive,3,1,0,0,0,0,1,1,0,0,0
 PB/FTH/2019/34/1065|2019|34,yes,any_unsatisfactory,not_stated,other,tested_negative,3,3,0,0,0,0,0,1,0,0,0
 PB/HRP/2019/11/0279|2019|11,no_mention,not_applicable,not_applicable,not_applicable,pending,,,0,0,0,0,0,1,0,0,0
 PB/SAS/2019/19/0494|2019|19,yes,pending,not_stated,not_stated,pending,5,,0,0,0,0,0,0,0,0,0
@@ -170,7 +170,7 @@ JK/KWR/2020/41/445|2020|41,yes,any_unsatisfactory,not_stated,dphl,not_stated,2,2
 JK/KWR/2020/41/447|2020|41,yes,any_unsatisfactory,mpn,dphl,positive,2,2,0,0,0,0,0,0,0,0,0
 JK/SNR/2020/08/0158|2020|8,no_mention,not_applicable,not_applicable,not_applicable,positive,,,0,0,0,0,0,0,0,0,0
 KL/ERN/2020/22/333|2020|22,no_mention,not_applicable,not_applicable,not_applicable,positive,,,1,0,0,0,0,1,1,0,0
-KL/KOZ/2020/15/264|2020|15,yes,pending,not_stated,not_stated,not_stated,,,0,0,0,0,0,0,0,0,0
+KL/KOZ/2020/15/264|2020|15,yes,pending,not_stated,not_stated,not_stated,,,0,0,0,0,1,0,0,0,0
 KL/PTH/2020/07/0126|2020|7,yes,pending,not_stated,not_stated,not_stated,,,0,1,0,0,0,1,0,0,0
 KL/PTH/2020/07/0144|2020|7,yes,pending,not_stated,not_stated,not_stated,,,0,1,0,0,0,1,0,0,0
 KL/TRC/2020/18/297|2020|18,yes,any_unsatisfactory,not_stated,not_stated,positive,,,0,0,0,0,0,1,0,0,0
@@ -199,7 +199,7 @@ TN/VIL/2020/52/521|2020|52,yes,any_unsatisfactory,not_stated,dphl,tested_negativ
 TN/VIR/2020/03/0040|2020|3,no_mention,not_applicable,not_applicable,not_applicable,positive,,,1,0,0,0,0,1,1,0,0
 TN/VIR/2020/15/265|2020|15,no_mention,not_applicable,not_applicable,not_applicable,positive,,,1,0,0,0,0,0,0,0,0
 UP/MAO/2020/06/0111|2020|6,yes,pending,not_stated,phed_jal_shakti,not_stated,3,,0,1,0,0,0,0,0,0,0
-AP/VKP/2021/04/0034|2021|4,yes,pending,not_stated,other,not_stated,3,,0,0,0,0,0,0,0,0,0
+AP/VKP/2021/04/0034|2021|4,yes,no_result_stated,not_stated,other,not_stated,3,,0,0,0,0,0,0,0,0,0
 AS/GLP/2021/05/0056|2021|5,yes,pending,not_stated,dphl,pending,3,,0,0,0,0,0,0,0,0,0
 AS/JRT/2021/15/0169|2021|15,yes,all_satisfactory,not_stated,not_stated,positive,5,0,0,0,0,0,0,0,0,0,0
 CH/CHD/2021/37/0463|2021|37,no_mention,not_applicable,not_applicable,not_applicable,not_stated,,,0,0,0,0,0,0,0,0,0
@@ -226,7 +226,7 @@ KL/TRC/2021/47/0672|2021|47,yes,any_unsatisfactory,not_stated,other,positive,,,0
 KN/BEL/2021/41/0546|2021|41,no_mention,not_applicable,not_applicable,not_applicable,pending,,,1,0,0,0,0,1,0,0,0
 KN/HAV/2021/32/0385|2021|32,yes,all_satisfactory,not_stated,dphl,tested_negative,2,0,0,0,0,0,0,0,0,0,0
 KN/RCR/2021/03/0016|2021|3,yes,no_result_stated,not_stated,not_stated,not_stated,3,,0,0,0,0,0,0,0,0,0
-KN/RCR/2021/04/0036|2021|4,yes,any_unsatisfactory,not_stated,other,not_stated,3,3,0,0,0,0,0,0,0,0,0
+KN/RCR/2021/04/0036|2021|4,yes,any_unsatisfactory,not_stated,other,not_stated,3,3,0,0,0,0,1,0,0,0,0
 MG/EKH/2021/05/0049|2021|5,no_mention,not_applicable,not_applicable,not_applicable,not_stated,,,0,0,0,0,0,0,0,0,0
 MH/NAG/2021/30/0334|2021|30,yes,any_unsatisfactory,not_stated,other,positive,92,20,0,0,0,0,0,0,0,0,0
 MH/STA/2021/05/0057|2021|5,yes,all_satisfactory,not_stated,not_stated,not_stated,3,0,0,0,0,0,0,0,0,0,0
