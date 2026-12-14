@@ -2,7 +2,7 @@
 
 Code and derived outputs for a study by Siddalingaiah H S.
 
-**Status:** v1.0.0, results release for the manuscript submitted to Transactions of the Royal Society of Tropical Medicine and Hygiene.
+**Status:** v1.0.0, results release accompanying the study manuscript.
 The analysis plan (`docs/ANALYSIS_PLAN.md` v1.0) was frozen in v0.1.0 before any 2022-2025 outbreak note was coded; departures are logged in `docs/DEVIATIONS.md` (DEV-1 to DEV-3).
 
 ## Data
