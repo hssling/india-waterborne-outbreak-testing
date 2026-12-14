@@ -2,8 +2,8 @@
 
 Code and derived outputs for a study by Siddalingaiah H S.
 
-**Status:** v0.1.0, analysis plan frozen (`docs/ANALYSIS_PLAN.md` v1.0) before any 2022-2025 outbreak note is coded.
-This release carries a Zenodo DOI and serves as the pre-registration. Results follow in later releases.
+**Status:** v1.0.0, results release for the manuscript submitted to Transactions of the Royal Society of Tropical Medicine and Hygiene.
+The analysis plan (`docs/ANALYSIS_PLAN.md` v1.0) was frozen in v0.1.0 before any 2022-2025 outbreak note was coded; departures are logged in `docs/DEVIATIONS.md` (DEV-1 to DEV-3).
 
 ## Data
 
@@ -32,4 +32,4 @@ Code: MIT (`LICENSE`). Derived aggregate outputs: CC BY 4.0 (`LICENSE-DATA`).
 
 ## Citation
 
-See `CITATION.cff`. Analysis plan v0.1.0 (pre-registration): https://doi.org/10.5281/zenodo.25157532 (all versions: 10.5281/zenodo.25157531).
+See `CITATION.cff`. Analysis plan v0.1.0 (pre-registration): https://doi.org/10.5281/zenodo.25157532. All versions, including this results release: https://doi.org/10.5281/zenodo.25157531.
