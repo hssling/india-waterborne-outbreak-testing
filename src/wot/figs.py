@@ -7,6 +7,11 @@ from wot.analysis import POOLED
 BANDS = ["0", "1", "2", "3-7", "8-30", "31-365"]
 
 
+def band_label(b: str) -> str:
+    """Display label for a delay band: ranges take an en dash, as in the manuscript."""
+    return f"{b.replace('-', '\u2013')} d"
+
+
 def fig1_data(t3: pd.DataFrame) -> pd.DataFrame:
     """One row per display State in alphabetical order (pooled row last): share sampled, Wilson interval, n label."""
     d = t3.copy()

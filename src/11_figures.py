@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from wot.figs import BANDS, fig1_data, fig2_data  # noqa: E402
+from wot.figs import BANDS, band_label, fig1_data, fig2_data  # noqa: E402
 from wot.validate import DEFINITIONS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,7 +41,7 @@ def fig1():
     ax.set_xlabel("Waterborne outbreaks recording water sampling, % (95% CI)")
     ax.grid(axis="x", color="#e6e6e6", lw=0.6)
     ax.set_axisbelow(True)
-    ax.text(100 * q.share + 1, len(d) - 0.4, f"All States {100 * q.share:.1f}%", fontsize=7, color=GREY, va="bottom")
+    ax.text(100 * q.share + 1, len(d) - 0.4, f"All states {100 * q.share:.1f}%", fontsize=7, color=GREY, va="bottom")
     ax.set_ylim(-0.7, len(d) - 0.1)
     fig.tight_layout()
     save(fig, "fig1_state_sampling")
@@ -65,7 +65,7 @@ def fig2():
     ax.set_xlim(0, 100)
     ax.set_xlabel("Share of outbreaks, % (days from start of outbreak to report)")
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in RAMP]
-    ax.legend(handles, [f"{b} d" for b in BANDS], ncol=6, frameon=False, fontsize=7, loc="upper center",
+    ax.legend(handles, [band_label(b) for b in BANDS], ncol=6, frameon=False, fontsize=7, loc="upper center",
               bbox_to_anchor=(0.5, 1.28), handlelength=1.2, columnspacing=1.0)
     fig.tight_layout()
     save(fig, "fig2_delay")

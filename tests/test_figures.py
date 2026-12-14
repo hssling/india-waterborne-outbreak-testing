@@ -45,3 +45,8 @@ def test_supplement_sheets():
 def test_figure_files_exist():
     for n in ("fig1_state_sampling", "fig2_delay"):
         assert (O / f"{n}.png").exists() and (O / f"{n}.tif").exists()
+
+
+def test_band_labels_use_en_dashes_for_ranges():
+    from wot.figs import band_label
+    assert [band_label(b) for b in BANDS] == ["0 d", "1 d", "2 d", "3–7 d", "8–30 d", "31–365 d"]
