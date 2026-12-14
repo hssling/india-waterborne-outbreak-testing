@@ -36,4 +36,4 @@ Code: MIT (`LICENSE`). Derived aggregate outputs: CC BY 4.0 (`LICENSE-DATA`).
 
 ## Citation
 
-See `CITATION.cff`. Analysis plan v0.1.0 (pre-registration): https://doi.org/10.5281/zenodo.25157532. All versions, including this results release: https://doi.org/10.5281/zenodo.25157531.
+See `CITATION.cff`. Analysis plan v0.1.0 (pre-registration): https://doi.org/10.5281/zenodo.25157532. This results release (v1.1.0): https://doi.org/10.5281/zenodo.25198583. All versions: https://doi.org/10.5281/zenodo.25157531.
