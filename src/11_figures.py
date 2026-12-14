@@ -13,6 +13,7 @@ from wot.validate import DEFINITIONS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 O = ROOT / "outputs"
+D = ROOT / "data"
 BLUE, GREY, INK = "#2a78d6", "#6b6b6b", "#222222"
 RAMP = ["#dbe9f8", "#a9cbef", "#74a9e3", "#2a78d6", "#1d5aa8", "#123a70"]
 os.environ.setdefault("SOURCE_DATE_EPOCH", "1796947200")
@@ -109,6 +110,11 @@ def supplement():
         "disease group names": pd.read_csv(O / "disease_group_names.csv"),
         "Q5 GEE year categories": pd.read_csv(O / "gee_year_categorical.csv"),
         "Table 3 sensitivity": pd.read_csv(O / "table3_sensitivity.csv"),
+        "author check": pd.read_csv(D / "author_check_marks.csv", keep_default_na=False).merge(
+            pd.read_csv(D / "author_check_corrections.csv", keep_default_na=False), on="id", how="left"),
+        "author check accuracy": pd.read_csv(O / "author_check_accuracy.csv"),
+        "author reading culture": pd.read_csv(D / "author_reading_test_method.csv"),
+        "Q3 strict culture": pd.read_csv(O / "q3_strict_sensitivity.csv"),
         "deviations": pd.DataFrame({"deviations log": dev_lines}),
     }
     with pd.ExcelWriter(O / "supplement.xlsx", engine="openpyxl") as w:

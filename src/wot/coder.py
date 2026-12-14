@@ -77,6 +77,10 @@ ABBR = re.compile(r"(?:\b(?:No|Dr|Govt|Lab|St|Mr|Smt|Vill|Dist|viz|Ltd|Hosp|Dept
 NEXT_ORG = re.compile(r"^(?:coli|cholerae?|typhi|histolytica|pylori|aureus)\b", I)
 
 
+CULTURE = r"isolated|klebsiella|e\.? ?coli|culture"          # frozen rule (v0.1.0)
+CULTURE_STRICT = r"isolat|cultur|growth"                     # DEV-4: the author's reading
+
+
 def _sentences(note):
     out, start = [], 0
     for m in re.finditer(r"\.\s+(?=[A-Z0-9])", note):
@@ -172,7 +176,8 @@ def _n_water(ctx):
     return max(vals) if vals else None
 
 
-def code_note(note: str) -> dict:
+def code_note(note: str, strict_culture: bool = False) -> dict:
+    """Code one note. strict_culture (DEV-4 sensitivity only): culture only when culture, isolation or growth is named."""
     note = re.sub(r"\s+", " ", note or "").strip()
     r = {f: 0 for f in INDICATORS}
     ctx = _water_context(note)
@@ -241,7 +246,7 @@ def code_note(note: str) -> dict:
             r["test_method"] = "mpn"
         elif re.search(r"H\s?2\s?S", text):
             r["test_method"] = "h2s"
-        elif re.search(r"isolated|klebsiella|e\.? ?coli|culture", " ".join(clauses), I):
+        elif re.search(CULTURE_STRICT if strict_culture else CULTURE, " ".join(clauses), I):
             r["test_method"] = "culture"
         elif re.search(r"chemical|ammonia|\bOT\b|ortho|\bBT\b", text, I):
             r["test_method"] = "other"

@@ -30,3 +30,15 @@ All coding stays as frozen (v0.1.0 plus DEV-2). Added analyses and outputs, each
 - Q1 by State repeated without the 95 State-prefix mismatches (`outputs/table3_sensitivity.csv`). This was promised in plan section 3 and had been omitted; it is not post hoc.
 - The disease names in each disease group (`outputs/disease_group_names.csv`).
 No 2022-2025 coding rule, threshold or denominator was changed.
+
+## DEV-4 (14 December 2026, after the full analysis; the pre-registered author check, with post hoc additions)
+
+The author checked 60 of the 300 validation outbreaks (seed 3624; plan section 6) and agreed with the adjudicated reference for 55 (`data/author_check_marks.csv`). The five differences (`data/author_check_corrections.csv`), in each of which the author agreed with the blind reader and not with the adjudicator:
+- `test_method`, four outbreaks: the note reports E. coli (or "chemical and bacteriological testing") without naming an assay, which the adjudicator had coded `culture`; the author's values are `not_stated` (three) and `other` (one).
+- `n_unsatisfactory`, one outbreak (OR/SON/2024/17/776): "Three water samples ... both were H2S positive" is 2, not blank.
+
+Post hoc, results already seen:
+- The author's reading (`culture` only when the note names a culture, isolation or growth) was applied to all 21 reference outbreaks the adjudicator had coded `culture`, row by row (`data/author_reading_test_method.csv`; 8 stay `culture`, 11 become `not_stated`, 2 `other`), giving `data/validation_reference_author.csv` (14 of 300 rows changed). Against it the frozen rules score `test_method` accuracy 0.933, kappa 0.891 (passes; 0.977 and 0.963 against the adjudicated reference) and `n_unsatisfactory` 0.897 (one outbreak below the 0.90 threshold; 0.900 before). `outputs/author_check_accuracy.csv`.
+- Q3 under the author's reading (`src/wot/coder.py`, `strict_culture=True`, which changes only `test_method`; 245 of 8,111 outbreaks): a test method named for 418 of 2,233 sampled waterborne outbreaks (18.7%), culture for 128 (5.7%), against 562 (25.2%) and 275 (12.3%) under the frozen rules. `outputs/q3_strict_sensitivity.csv`.
+
+The primary coding (v0.1.0 + DEV-2) is unchanged (`outputs/outbreaks_coded.csv` is byte-identical when recoded); the validation is still scored against the adjudicated reference as pre-registered. The paper reports the author-adjudicator differences, the rescored accuracy and the stricter Q3 figure beside the primary one. `n_unsatisfactory` feeds only the descriptive pooled-sample share.

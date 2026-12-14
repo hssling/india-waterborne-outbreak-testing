@@ -37,7 +37,8 @@ def test_supplement_sheets():
     need = {"definitions", "development accuracy", "validation accuracy", "missing weeks", "parse audit",
             "de-duplication", "disease names", "state-prefix mismatch", "deviations", "confusion water_result",
             "confusion clinical_confirmed", "Q4 by disease group", "disease group names", "Q5 GEE year categories",
-            "Table 3 sensitivity"}
+            "Table 3 sensitivity", "author check", "author check accuracy", "author reading culture",
+            "Q3 strict culture"}
     assert need <= set(wb.sheetnames)
 
 
