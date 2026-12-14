@@ -2,8 +2,8 @@
 
 Code and derived outputs for a study by Siddalingaiah H S.
 
-**Status:** v1.0.0, results release accompanying the study manuscript.
-The analysis plan (`docs/ANALYSIS_PLAN.md` v1.0) was frozen in v0.1.0 before any 2022-2025 outbreak note was coded; departures are logged in `docs/DEVIATIONS.md` (DEV-1 to DEV-3).
+**Status:** v1.1.0, results release accompanying the study manuscript, with the author's check of 60 validation outbreaks (DEV-4).
+The analysis plan (`docs/ANALYSIS_PLAN.md` v1.0) was frozen in v0.1.0 before any 2022-2025 outbreak note was coded; departures are logged in `docs/DEVIATIONS.md` (DEV-1 to DEV-4).
 
 ## Data
 
@@ -23,7 +23,11 @@ Only code and aggregate outputs are kept here.
 
 `src/01_archive.py` (download and hash the weekly reports), `02_parse.py` (table fields and parse audit),
 `03_outbreaks.py` (2022-2025 outbreak table, table fields only), `04_dev_sample.py` and `04b_dev_labels.py`
-(2017-2021 development sample and labels), `05_dev_accuracy.py` (rule coder accuracy on development notes).
+(2017-2021 development sample and labels), `05_dev_accuracy.py` (rule coder accuracy on development notes),
+`06_code_all.py` (code every 2022-2025 outbreak), `07_validation_draw.py` and `07b_revalidation_draw.py` (validation samples),
+`08_validate.py`, `08b_table_check.py` and `08c_confusion.py` (accuracy, table-field agreement, confusion matrices),
+`09_author_workbook.py` (author check workbook), `10_analysis.py` (Q1-Q6 tables), `12_author_check.py` (DEV-4: author
+check, rescored accuracy, Q3 with culture counted only where named) and `11_figures.py` (figures and supplement; run after 12).
 Run with `PYTHONPATH=src`. Tests: `python -m pytest -q`.
 
 ## Licence

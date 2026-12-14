@@ -1,0 +1,39 @@
+{
+ "title": "Water sampling in waterborne outbreak investigations in India, 2022-2025: code, coded outbreak table and validation (results release with the author check)",
+ "upload_type": "software",
+ "version": "1.1.0",
+ "publication_date": "2026-12-14",
+ "access_right": "open",
+ "license": "mit",
+ "creators": [
+  {
+   "name": "Siddalingaiah, H S",
+   "affiliation": "Shridevi Institute of Medical Sciences and Research Hospital, Tumkur, Karnataka, India",
+   "orcid": "0000-0002-4771-8285"
+  }
+ ],
+ "keywords": [
+  "waterborne outbreaks",
+  "drinking water testing",
+  "outbreak investigation",
+  "IDSP",
+  "surveillance",
+  "One Health",
+  "India"
+ ],
+ "description": "<p>Results release for the manuscript 'Water sampling in waterborne outbreak investigations in India: a cross-sectional analysis of national outbreak reports, 2022–2025'. It contains the code, the coded table of outbreaks with an outbreak year of 2022–2025 from the NCDC weekly outbreak reports of the Integrated Disease Surveillance Programme, the 300-outbreak validation (blind reader, adjudicated reference, accuracy, kappa and confusion matrices), the re-validation of three corrected fields, the author's check of 60 validation outbreaks with the author-corrected reference and rescored accuracy, the analysis tables and figures, and the supplementary workbook.</p><p>The analysis plan (docs/ANALYSIS_PLAN.md v1.0) was deposited as v0.1.0 (doi:10.5281/zenodo.25157532) before any 2022–2025 note was coded; deviations DEV-1 to DEV-4 are in docs/DEVIATIONS.md. DEV-3 and the DEV-4 additions (rescoring against the author-corrected reference; Q3 with culture counted only where named) are post hoc; the primary coding is unchanged from v1.0.0.</p><p>Code: MIT licence. The weekly report PDFs are public government documents and are not redistributed; their addresses and SHA-256 hashes are in data/pdf_manifest.csv.</p>",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/hssling/india-waterborne-outbreak-testing/tree/v1.1.0",
+   "relation": "isSupplementTo",
+   "resource_type": "software",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.5281/zenodo.25184230",
+   "relation": "isNewVersionOf",
+   "resource_type": "software",
+   "scheme": "doi"
+  }
+ ]
+}
